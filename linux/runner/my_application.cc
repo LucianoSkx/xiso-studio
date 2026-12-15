@@ -48,6 +48,20 @@ static void drag_data_received_cb(GtkWidget* widget,
   // o gtk_drag_finish é chamado pelo tratamento padrão (GTK_DEST_DEFAULT_DROP)
 }
 
+// Aplica o ícone do bundle na janela; sem isso a barra de tarefas e a
+// decoração ficam com o ícone genérico do GTK.
+static void aplicar_icone(GtkWindow* window) {
+  g_autofree gchar* exe = g_file_read_link("/proc/self/exe", nullptr);
+  if (exe == nullptr) return;
+  g_autofree gchar* dir = g_path_get_dirname(exe);
+  g_autofree gchar* png = g_build_filename(
+      dir, "data", "flutter_assets", "packaging", "icons",
+      "xiso-studio-256.png", nullptr);
+  if (g_file_test(png, G_FILE_TEST_EXISTS)) {
+    gtk_window_set_icon_from_file(window, png, nullptr);
+  }
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
@@ -59,6 +73,7 @@ static void my_application_activate(GApplication* application) {
   gtk_window_set_title(window, "XISO Studio");
 
   gtk_window_set_default_size(window, 1180, 760);
+  aplicar_icone(window);
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(

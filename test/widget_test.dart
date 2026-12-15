@@ -236,7 +236,7 @@ void main() {
       await tester.tap(find.byIcon(Icons.info_outline));
       await tester.pumpAndSettle();
 
-      expect(find.text('Detalhes'), findsOneWidget);
+      expect(find.text('DETALHES'), findsOneWidget);
       expect(
         find.text('v$appVersion'),
         findsWidgets,
@@ -244,12 +244,12 @@ void main() {
       expect(find.text('extract-xiso'), findsWidgets);
       expect(find.text('2.7.1'), findsOneWidget);
       expect(find.text('github.com/LucianoSkx/xiso-studio'), findsOneWidget);
-      expect(find.byIcon(Icons.open_in_browser), findsOneWidget);
+      expect(find.byIcon(Icons.code), findsOneWidget);
       expect(find.byIcon(Icons.copy_all_outlined), findsOneWidget);
 
       await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
-      expect(find.text('Detalhes'), findsNothing);
+      expect(find.text('DETALHES'), findsNothing);
     } finally {
       tmp.deleteSync(recursive: true);
     }

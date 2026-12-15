@@ -30,7 +30,7 @@ done
 echo "Ícones hicolor instalados"
 
 # entrada de menu apontando para o AppImage instalado
-cat > "$APPS_DIR/xiso-studio.desktop" <<EOF
+cat > "$APPS_DIR/io.github.LucianoSkx.XisoStudio.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=XISO Studio
@@ -38,12 +38,13 @@ GenericName=XISO Manager
 Comment=Extrair, listar, criar e otimizar imagens XISO de Xbox
 Exec=$APP_INST %F
 Icon=xiso-studio
+StartupWMClass=io.github.LucianoSkx.XisoStudio
 Terminal=false
 Categories=Utility;FileTools;
 Keywords=xiso;xbox;iso;extract;
 MimeType=application/x-iso9660-image;
 EOF
-chmod +x "$APPS_DIR/xiso-studio.desktop"
+chmod +x "$APPS_DIR/io.github.LucianoSkx.XisoStudio.desktop"
 echo "Entrada de menu instalada"
 
 # renova os caches usados pelos menus; falha de um deles não é fatal

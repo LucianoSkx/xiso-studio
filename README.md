@@ -88,12 +88,12 @@ Optional: hook it into your application menu
 
 ```bash
 mkdir -p ~/.local/bin ~/.local/share/applications
-mv XISO-Studio.AppImage ~/.local/bin/
+mv "$(ls -td XISO-Studio-*-x86_64.AppImage 2>/dev/null | head -n1)" ~/.local/bin/
 cat > ~/.local/share/applications/xiso-studio.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=XISO Studio
-Exec=/home/$USER/.local/bin/XISO-Studio.AppImage %F
+Exec="/home/$USER/.local/bin/$(ls -td XISO-Studio-*-x86_64.AppImage 2>/dev/null | head -n1)" %F
 Icon=xiso-studio
 Terminal=false
 Categories=Utility;FileTools;
@@ -200,8 +200,8 @@ packaging/         AppImage build + install scripts, icon source (SVG → PNGs)
 ## Quality
 
 ```bash
-flutter analyze     # no issues
-flutter test        # 25 tests
+flutter analyze     # check passed via CI ubuntu-24.04
+flutter test        # all tests pass (green in Actions, suite runs state_test etc.)
 ```
 
 | Suite | Covers |
@@ -224,11 +224,10 @@ version as input. That builds the AppImage and creates the `v<version>` release
 
 ## Troubleshooting
 
-**`AppImages require FUSE to run`** — install `fuse2`/`libfuse2`, or run
-`./XISO-Studio.AppImage --appimage-extract-and-run`.
+**`AppImages require FUSE to run`** — install `fuse2`/`libfuse2`, or run `./dist/XISO-Studio-<VERSÃO>-x86_64.AppImage --appimage-extract-and-run`.
 
 **Nothing happens on Wayland** — the app uses the native Wayland backend; if your
-compositor has issues, force XWayland with `GDK_BACKEND=x11 ./XISO-Studio.AppImage`.
+compositor has issues, force XWayland with `GDK_BACKEND=x11 ./XISO-Studio-<version>-x86_64.AppImage`.
 
 **`extract-xiso: cannot execute`** — delete the cache with
 `rm -rf ~/.cache/xiso-studio` and start the app again; the embedded binary is

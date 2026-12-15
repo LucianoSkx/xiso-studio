@@ -48,18 +48,22 @@ static void drag_data_received_cb(GtkWidget* widget,
   // o gtk_drag_finish é chamado pelo tratamento padrão (GTK_DEST_DEFAULT_DROP)
 }
 
-// Aplica o ícone do bundle na janela; sem isso a barra de tarefas e a
-// decoração ficam com o ícone genérico do GTK.
-static void aplicar_icone(GtkWindow* window) {
-  g_autofree gchar* exe = g_file_read_link("/proc/self/exe", nullptr);
-  if (exe == nullptr) return;
-  g_autofree gchar* dir = g_path_get_dirname(exe);
-  g_autofree gchar* png = g_build_filename(
-      dir, "data", "flutter_assets", "packaging", "icons",
-      "xiso-studio-256.png", nullptr);
-  if (g_file_test(png, G_FILE_TEST_EXISTS)) {
-    gtk_window_set_icon_from_file(window, png, nullptr);
+// Ícones embutidos no executável (ASSET é o diretório de assets do CMake).
+// Embutir evita depender do caminho do bundle e garante que a barra de
+// tarefas reconheça o app mesmo quando o desktop não casa pelo app id.
+static void aplicar_icones(GtkWindow* window) {
+  const gchar* embed[] = {
+      XISO_ICON_16, XISO_ICON_32, XISO_ICON_48,
+      XISO_ICON_64, XISO_ICON_128, XISO_ICON_256,
+  };
+  GList* lista = nullptr;
+  for (guint i = 0; i < G_N_ELEMENTS(embed); i++) {
+    g_autoptr(GError) erro = nullptr;
+    GdkPixbuf* pb = gdk_pixbuf_new_from_file(embed[i], &erro);
+    if (pb != nullptr) lista = g_list_append(lista, pb);
   }
+  if (lista != nullptr) gtk_window_set_icon_list(window, lista);
+  g_list_free_full(lista, g_object_unref);
 }
 
 // Implements GApplication::activate.
@@ -73,7 +77,7 @@ static void my_application_activate(GApplication* application) {
   gtk_window_set_title(window, "XISO Studio");
 
   gtk_window_set_default_size(window, 1180, 760);
-  aplicar_icone(window);
+  aplicar_icones(window);
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(

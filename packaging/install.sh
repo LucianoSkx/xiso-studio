@@ -26,6 +26,8 @@ for tamanho in 16 32 48 64 128 256 512; do
   alvo="$ICONS_DIR/${tamanho}x${tamanho}/apps/xiso-studio.png"
   mkdir -p "$(dirname "$alvo")"
   cp -f "$AQUI/packaging/icons/xiso-studio-$tamanho.png" "$alvo"
+  cp -f "$AQUI/packaging/icons/xiso-studio-$tamanho.png" \
+    "$ICONS_DIR/${tamanho}x${tamanho}/apps/io.github.LucianoSkx.XisoStudio.png"
 done
 echo "Ícones hicolor instalados"
 
@@ -37,7 +39,7 @@ Name=XISO Studio
 GenericName=XISO Manager
 Comment=Extrair, listar, criar e otimizar imagens XISO de Xbox
 Exec=$APP_INST %F
-Icon=xiso-studio
+Icon=io.github.LucianoSkx.XisoStudio
 StartupWMClass=io.github.LucianoSkx.XisoStudio
 Terminal=false
 Categories=Utility;FileTools;

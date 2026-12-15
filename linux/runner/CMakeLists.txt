@@ -24,3 +24,10 @@ target_link_libraries(${BINARY_NAME} PRIVATE flutter)
 target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK)
 
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
+
+# Ícones embutidos no executável (usados na janela e na barra de tarefas).
+set(_xiso_icones "${CMAKE_CURRENT_SOURCE_DIR}/../../packaging/icons")
+foreach(tamanho 16 32 48 64 128 256)
+  target_compile_definitions(${BINARY_NAME}
+    PRIVATE "XISO_ICON_${tamanho}=\"${_xiso_icones}/xiso-studio-${tamanho}.png\"")
+endforeach()

@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -663,6 +660,60 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Texto'**
   String get filterText;
+
+  /// Rótulo do botão de Créditos na barra lateral e abaixo das opções do menu
+  ///
+  /// In pt, this message translates to:
+  /// **'Créditos'**
+  String get menuCredits;
+
+  /// Rótulo do botão que abre o repositório do projeto no GitHub
+  ///
+  /// In pt, this message translates to:
+  /// **'GitHub do projeto'**
+  String get menuGitHub;
+
+  /// Título do diálogo de Créditos dentro do app
+  ///
+  /// In pt, this message translates to:
+  /// **'Créditos'**
+  String get creditsTitle;
+
+  /// Texto introdutório da tela de Créditos
+  ///
+  /// In pt, this message translates to:
+  /// **'Interface gráfica para extrair, listar, criar e otimizar imagens XISO de Xbox. Construida com Flutter sobre a ferramenta embutida extract-xiso, licenciada MIT, sem vínculo oficial com a Microsoft Corporation.'**
+  String get creditsIntro;
+
+  /// Cabeçalho da lista de projetos reconhecidos nos Créditos
+  ///
+  /// In pt, this message translates to:
+  /// **'Agradecimentos a:'**
+  String get creditsThanks;
+
+  /// Agradecimento ao projeto extract-xiso
+  ///
+  /// In pt, this message translates to:
+  /// **'extract-xiso - binário CLI embutido que expande imagens XISO/ISO das gôndolas da Xbox.'**
+  String get creditExtractXiso;
+
+  /// Agradecimento ao framework Flutter
+  ///
+  /// In pt, this message translates to:
+  /// **'Flutter (Dart) - framework multiplataforma onde este aplicativo foi desenvolvido e compilado.'**
+  String get creditFlutter;
+
+  /// Agradecimento à stack GTK
+  ///
+  /// In pt, this message translates to:
+  /// **'GTK / GDK - bibliotecas nativas Linux usadas pela integração de arrastar e soltar de arquivos diretamente sobre a janela GTK.'**
+  String get creditGtk;
+
+  /// Aviso de marca registrada presente nos Créditos
+  ///
+  /// In pt, this message translates to:
+  /// **'Xbox e XISO são marcas registradas da Microsoft Corporation. Este é um projeto independente que não possui vínculo nem aprovação da Microsoft.'**
+  String get creditXboxNotice;
 }
 
 class _AppLocalizationsDelegate

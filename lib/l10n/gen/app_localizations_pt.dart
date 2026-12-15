@@ -182,32 +182,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get menuAbout => 'Sobre';
 
   @override
-  String get menuCredits => 'Créditos';
-
-  @override
-  String get menuGitHub => 'GitHub do projeto';
-
-  @override
-  String get creditsTitle => 'Créditos';
-
-  @override
-  String get creditsIntro =>
-      'Interface gráfica para extrair, listar, criar e otimizar imagens XISO de Xbox. Construida com Flutter sobre a ferramenta embutida extract-xiso, licenciada MIT, sem vínculo oficial com a Microsoft Corporation.';
-
-  @override
-  String get creditsThanks => 'Agradecimentos a:';
-
-  @override
-  String get creditExtractXiso => 'extract-xiso - binário CLI embutido que expande imagens XISO/ISO das gôndolas da Xbox.';
-
-  @override
-  String get creditFlutter => 'Flutter (Dart) - framework multiplataforma onde este aplicativo foi desenvolvido e compilado.';
-
-  @override
-  String get creditGtk => 'GTK / GDK - bibliotecas nativas Linux usadas pela integração de arrastar e soltar de arquivos diretamente sobre a janela GTK.';
-
-  @override
-  String get creditXboxNotice => 'Xbox e XISO são marcas registradas da Microsoft Corporation. Este é um projeto independente que não possui vínculo nem aprovação da Microsoft.';
+  String get tooltipClearPath => 'Limpar';
 
   @override
   String get languageSystem => 'Sistema';
@@ -357,4 +332,36 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get filterText => 'Texto';
+
+  @override
+  String get menuCredits => 'Créditos';
+
+  @override
+  String get menuGitHub => 'GitHub do projeto';
+
+  @override
+  String get creditsTitle => 'Créditos';
+
+  @override
+  String get creditsIntro =>
+      'Interface gráfica para extrair, listar, criar e otimizar imagens XISO de Xbox. Construida com Flutter sobre a ferramenta embutida extract-xiso, licenciada MIT, sem vínculo oficial com a Microsoft Corporation.';
+
+  @override
+  String get creditsThanks => 'Agradecimentos a:';
+
+  @override
+  String get creditExtractXiso =>
+      'extract-xiso - binário CLI embutido que expande imagens XISO/ISO das gôndolas da Xbox.';
+
+  @override
+  String get creditFlutter =>
+      'Flutter (Dart) - framework multiplataforma onde este aplicativo foi desenvolvido e compilado.';
+
+  @override
+  String get creditGtk =>
+      'GTK / GDK - bibliotecas nativas Linux usadas pela integração de arrastar e soltar de arquivos diretamente sobre a janela GTK.';
+
+  @override
+  String get creditXboxNotice =>
+      'Xbox e XISO são marcas registradas da Microsoft Corporation. Este é um projeto independente que não possui vínculo nem aprovação da Microsoft.';
 }

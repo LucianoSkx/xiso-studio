@@ -183,23 +183,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get menuAbout => 'Acerca de';
 
   @override
-  String get menuCredits => 'Créditos';
-
-  @override
-  String get menuGitHub => 'GitHub del proyecto';
-
-  @override
-  String get creditsTitle => 'Créditos';
-
-  @override
-  String get creditsIntro =>
-      'Interfaz gráfica para extraer, listar, crear y optimizar imágenes XISO de Xbox. Construida con Flutter sobre la herramienta embebida extract-xiso, licenciada MIT, sin vinculación oficial con Microsoft Corporation.';
-
-  @override
-  String get creditsThanks => 'Agradecimientos a:';
-
-  @override
-  String get creditExtractXiso => 'extract-xiso - binario CLI embebido que expande imagenes XISO/ISO de las gandolas de la Xbox.';
+  String get tooltipClearPath => 'Limpiar';
 
   @override
   String get languageSystem => 'Sistema';
@@ -349,4 +333,36 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get filterText => 'Texto';
+
+  @override
+  String get menuCredits => 'Créditos';
+
+  @override
+  String get menuGitHub => 'GitHub del proyecto';
+
+  @override
+  String get creditsTitle => 'Créditos';
+
+  @override
+  String get creditsIntro =>
+      'Interfaz gráfica para extraer, listar, crear y optimizar imágenes XISO de Xbox. Construida con Flutter sobre la herramienta embebida extract-xiso, licenciada MIT, sin vinculación oficial con Microsoft Corporation.';
+
+  @override
+  String get creditsThanks => 'Agradecimientos a:';
+
+  @override
+  String get creditExtractXiso =>
+      'extract-xiso - binario CLI embebido que expande imágenes XISO/ISO de las góndolas de la Xbox.';
+
+  @override
+  String get creditFlutter =>
+      'Flutter (Dart) - framework multiplataforma donde se desarrolló y compiló esta aplicación.';
+
+  @override
+  String get creditGtk =>
+      'GTK / GDK - bibliotecas nativas Linux usadas en la integración de arrastrar y soltar archivos directamente sobre ventanas GTK.';
+
+  @override
+  String get creditXboxNotice =>
+      'Xbox y XISO son marcas registradas de Microsoft Corporation. Este es un proyecto independiente sin vínculo ni aprobación de Microsoft.';
 }

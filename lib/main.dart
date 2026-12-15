@@ -404,37 +404,59 @@ class Sidebar extends StatelessWidget {
             children: [
               LanguageButton(state: state),
               const Spacer(),
-              IconButton(
+              _SideAction(
                 tooltip: l.menuClearLog,
                 onPressed: state.log.isEmpty ? null : state.clearLog,
-                icon: const Icon(Icons.cleaning_services_outlined, size: 18),
+                icon: Icons.cleaning_services_outlined,
               ),
-              IconButton(
+              _SideAction(
                 tooltip: l.menuOpenOutput,
                 onPressed: state.lastOutputDir == null
                     ? null
                     : () => openInFileManager(state.lastOutputDir!),
-                icon: const Icon(Icons.folder_outlined, size: 18),
+                icon: Icons.folder_outlined,
               ),
-              IconButton(
+              _SideAction(
                 tooltip: l.menuCredits,
                 onPressed: () => showXisoCredits(context, state),
-                icon: const Icon(Icons.favorite_border, size: 18),
+                icon: Icons.favorite_border,
               ),
-              IconButton(
+              _SideAction(
                 tooltip: l.menuGitHub,
                 onPressed: () => abrirUrl(repoSite),
-                icon: const Icon(Icons.open_in_browser, size: 18),
+                icon: Icons.open_in_browser,
               ),
-              IconButton(
+              _SideAction(
                 tooltip: l.menuAbout,
                 onPressed: () => showXisoAbout(context, state),
-                icon: const Icon(Icons.info_outline, size: 18),
+                icon: Icons.info_outline,
               ),
             ],
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Ícone de ação compacto o bastante para caber no rodapé da sidebar.
+class _SideAction extends StatelessWidget {
+  const _SideAction({required this.tooltip, required this.onPressed, required this.icon});
+
+  final String tooltip;
+  final VoidCallback? onPressed;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onPressed,
+      icon: Icon(icon, size: 16),
+      padding: EdgeInsets.zero,
+      visualDensity: VisualDensity.compact,
+      constraints: const BoxConstraints.tightFor(width: 24, height: 30),
+      style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
     );
   }
 }

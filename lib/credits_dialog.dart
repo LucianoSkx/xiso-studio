@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+
+import 'about_dialog.dart';
 import 'l10n_ext.dart';
 import 'state.dart';
 import 'version.dart';
@@ -20,11 +22,6 @@ class _CreditsBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-...content rows using extractToolName(state)...
-
-  @override
-  Widget build(BuildContext context) {
-    final state = context.widgetState;
     final t = Theme.of(context);
     final l = context.l10n;
 

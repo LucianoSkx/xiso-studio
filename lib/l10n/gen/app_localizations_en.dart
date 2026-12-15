@@ -181,32 +181,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuAbout => 'About';
 
   @override
-  String get menuCredits => 'Credits';
-
-  @override
-  String get menuGitHub => 'Project GitHub';
-
-  @override
-  String get creditsTitle => 'Credits';
-
-  @override
-  String get creditsIntro =>
-      'Graphical interface for extracting, listing, creating and optimizing Xbox XISO images. Built with Flutter on top of the embedded extract-xiso tool, MIT license, not affiliated with Microsoft Corporation.';
-
-  @override
-  String get creditsThanks => 'Thanks to:';
-
-  @override
-  String get creditExtractXiso => 'extract-xiso - embedded CLI binary that expands Xbox XISO/ISO disc images.';
-
-  @override
-  String get creditFlutter => 'Flutter (Dart) - the cross-platform framework this app was built on.';
-
-  @override
-  String get creditGtk => 'GTK / GDK - native Linux libraries used for the drag-and-drop integration over GTK windows.';
-
-  @override
-  String get creditXboxNotice => 'Xbox and XISO are trademarks of Microsoft Corporation. This is an independent project with no affiliation or endorsement from Microsoft.';
+  String get tooltipClearPath => 'Clear';
 
   @override
   String get languageSystem => 'System';
@@ -356,4 +331,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterText => 'Text';
+
+  @override
+  String get menuCredits => 'Credits';
+
+  @override
+  String get menuGitHub => 'Project GitHub';
+
+  @override
+  String get creditsTitle => 'Credits';
+
+  @override
+  String get creditsIntro =>
+      'Graphical interface for extracting, listing, creating and optimizing Xbox XISO images. Built with Flutter on top of the embedded extract-xiso tool, MIT license, not affiliated with Microsoft Corporation.';
+
+  @override
+  String get creditsThanks => 'Thanks to:';
+
+  @override
+  String get creditExtractXiso =>
+      'extract-xiso - embedded CLI binary that expands Xbox XISO/ISO disc images.';
+
+  @override
+  String get creditFlutter =>
+      'Flutter (Dart) - the cross-platform framework this app was built on.';
+
+  @override
+  String get creditGtk =>
+      'GTK / GDK - native Linux libraries used for the drag-and-drop integration over GTK windows.';
+
+  @override
+  String get creditXboxNotice =>
+      'Xbox and XISO are trademarks of Microsoft Corporation. This is an independent project with no affiliation or endorsement from Microsoft.';
 }

@@ -462,6 +462,9 @@ class _SideAction extends StatelessWidget {
       constraints: const BoxConstraints.tightFor(width: 26, height: 30),
       style: IconButton.styleFrom(
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        minimumSize: const Size(26, 30),
+        fixedSize: const Size(26, 30),
+        padding: EdgeInsets.zero,
       ),
     );
   }
@@ -481,6 +484,7 @@ class LanguageButton extends StatelessWidget {
       icon: const Icon(Icons.translate, size: _sideIconSize),
       iconSize: _sideIconSize,
       padding: EdgeInsets.zero,
+      menuPadding: EdgeInsets.zero,
       position: PopupMenuPosition.over,
       onSelected: state.setLocale,
       itemBuilder: (_) => [

@@ -53,4 +53,15 @@ void main() {
       expect(parseEntryCount(lines.join('\n')), 2);
     });
   });
+
+  group('UTF-8 partido entre trechos', () {
+    test('limiteUtf8 segura só a sequência incompleta', () {
+      expect(limiteUtf8([0x61, 0x62]), 2); // ascii inteiro
+      expect(limiteUtf8([0x61, 0xC3]), 1); // 'é' pela metade
+      expect(limiteUtf8([0xC3]), 0);
+      expect(limiteUtf8([0xC3, 0xA9]), 2);
+      expect(limiteUtf8([0xF0, 0x9F, 0x98]), 0); // emoji pela metade
+      expect(limiteUtf8([0xF0, 0x9F, 0x98, 0x80]), 4);
+    });
+  });
 }

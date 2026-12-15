@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xiso_studio/main.dart';
 import 'package:xiso_studio/settings.dart';
@@ -71,6 +73,55 @@ void main() {
       // a escolha foi persistida
       final saved = File('${tmp.path}/settings.json').readAsStringSync();
       expect(saved, contains('"es"'));
+    } finally {
+      tmp.deleteSync(recursive: true);
+    }
+  });
+
+  testWidgets('console fica visível em janela estreita', (tester) async {
+    final tmp = Directory.systemTemp.createTempSync('xiso_narrow_');
+    try {
+      // viewport padrão do teste (800x600): abaixo do breakpoint de 980
+      final state = buildState(tmp);
+      await pumpApp(tester, state);
+
+      expect(find.byType(LogPanel), findsOneWidget);
+
+      // com saída, o console permite selecionar/copiar linhas
+      state.log.add('linha no console');
+      state.setOutcome(RunOutcome.ok); // notifica e reconstrói a interface
+      await tester.pump();
+      expect(
+        find.descendant(
+          of: find.byType(LogPanel),
+          matching: find.byType(SelectionArea),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('linha no console'), findsOneWidget);
+    } finally {
+      tmp.deleteSync(recursive: true);
+    }
+  });
+
+  testWidgets('imagem arrastada para a janela preenche o campo', (tester) async {
+    final tmp = Directory.systemTemp.createTempSync('xiso_drop_');
+    try {
+      final state = buildState(tmp);
+      await pumpApp(tester, state);
+
+      final completer = Completer<ByteData?>();
+      tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+        'xiso/arrasto',
+        const StandardMethodCodec().encodeMethodCall(
+          const MethodCall('arquivos', ['/tmp/jogo.iso']),
+        ),
+        completer.complete,
+      );
+      await completer.future;
+      await tester.pump();
+
+      expect(find.text('/tmp/jogo.iso'), findsWidgets);
     } finally {
       tmp.deleteSync(recursive: true);
     }

@@ -35,6 +35,8 @@ class AppState extends ChangeNotifier {
 
   final List<String> log = [];
   Process? _proc;
+  bool _batching = false;
+  bool _cancelRequested = false;
 
   /// Linhas em memória; as mais antigas saem primeiro (console com histórico).
   static const _maxLinhas = 5000;
@@ -86,7 +88,8 @@ class AppState extends ChangeNotifier {
     int? totalFiles,
     bool clearLog = true,
   }) async {
-    if (!ready || exe == null || busy) return;
+    if (!ready || exe == null || (busy && !_batching)) return;
+    _cancelRequested = false;
     busy = true;
     taskLabel = label;
     outcome = RunOutcome.none;
@@ -114,11 +117,14 @@ class AppState extends ChangeNotifier {
             final total = progressTotal;
             if (total != null) progressDone = progressDone.clamp(0, total);
           }
-          notifyListeners();
         },
       );
       exitCode = code;
-      outcome = code == 0 ? RunOutcome.ok : RunOutcome.failed;
+      // o processo morre com código != 0 ao cancelar; o resultado visível é
+      // "cancelado", não "falhou"
+      outcome = _cancelRequested
+          ? RunOutcome.cancelled
+          : (code == 0 ? RunOutcome.ok : RunOutcome.failed);
     } catch (e) {
       exitCode = -1;
       outcome = RunOutcome.error;
@@ -126,14 +132,38 @@ class AppState extends ChangeNotifier {
       _append('ERRO: $e');
     } finally {
       _proc = null;
-      busy = false;
+      if (!_batching) busy = false;
       notifyListeners();
     }
+  }
+
+  /// Mantém o app ocupado entre os arquivos de um lote: a interface não pisca
+  /// e a notificação de desktop sai uma vez só, no resumo final.
+  void beginBatch() {
+    if (busy) return;
+    _batching = true;
+    busy = true;
+    outcome = RunOutcome.none;
+    exitCode = null;
+    errorMessage = null;
+    taskLabel = null;
+    progressDone = 0;
+    progressTotal = null;
+    lastOutputDir = null;
+    notifyListeners();
+  }
+
+  void endBatch() {
+    if (!_batching) return;
+    _batching = false;
+    busy = false;
+    notifyListeners();
   }
 
   void cancel() {
     final p = _proc;
     if (p == null) return;
+    _cancelRequested = true;
     p.kill(ProcessSignal.sigterm);
     _append('— cancelled —');
     outcome = RunOutcome.cancelled;

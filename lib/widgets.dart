@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 
+import 'l10n_ext.dart';
+
 /// Rótulo pequeno em caixa alta usado acima de campos.
 class FieldLabel extends StatelessWidget {
   const FieldLabel(this.text, {super.key, this.hint});
@@ -123,7 +125,7 @@ class _PathPickerState extends State<PathPicker> {
                 suffixIcon: _ctrl.text.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Limpar',
+                        tooltip: context.l10n.tooltipClearPath,
                         icon: const Icon(Icons.close, size: 16),
                         onPressed: () {
                           _ctrl.clear();
@@ -293,6 +295,13 @@ class _LogPanelState extends State<LogPanel> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    // montado já com saída (ex.: troca de layout com o console cheio)
+    if (widget.lines.isNotEmpty) _colarNoFim();
+  }
+
+  @override
   void didUpdateWidget(covariant LogPanel old) {
     super.didUpdateWidget(old);
     final terminou = old.busy && !widget.busy;
@@ -351,33 +360,35 @@ class _LogPanelState extends State<LogPanel> {
               onNotification: _aoUsuarioRolar,
               child: Scrollbar(
                 controller: _scroll,
-                child: ListView.builder(
-                  controller: _scroll,
-                  padding: const EdgeInsets.all(12),
-                  itemCount: linhas.length + (corte > 0 ? 1 : 0),
-                  itemBuilder: (_, i) {
-                    if (corte > 0 && i == 0) {
+                child: SelectionArea(
+                  child: ListView.builder(
+                    controller: _scroll,
+                    padding: const EdgeInsets.all(12),
+                    itemCount: linhas.length + (corte > 0 ? 1 : 0),
+                    itemBuilder: (_, i) {
+                      if (corte > 0 && i == 0) {
+                        return Text(
+                          widget.cutLabel(corte),
+                          style: const TextStyle(
+                            color: Color(0xFF8B949E),
+                            fontFamily: 'monospace',
+                            fontSize: 12,
+                            height: 1.45,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        );
+                      }
                       return Text(
-                        widget.cutLabel(corte),
+                        linhas[i - (corte > 0 ? 1 : 0)],
                         style: const TextStyle(
-                          color: Color(0xFF8B949E),
+                          color: Color(0xFFC9D1D9),
                           fontFamily: 'monospace',
                           fontSize: 12,
                           height: 1.45,
-                          fontStyle: FontStyle.italic,
                         ),
                       );
-                    }
-                    return Text(
-                      linhas[i - (corte > 0 ? 1 : 0)],
-                      style: const TextStyle(
-                        color: Color(0xFFC9D1D9),
-                        fontFamily: 'monospace',
-                        fontSize: 12,
-                        height: 1.45,
-                      ),
-                    );
-                  },
+                    },
+                  ),
                 ),
               ),
             ),

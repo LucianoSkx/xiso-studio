@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart'
+    show LogicalKeyboardKey, MethodCall, MethodChannel, rootBundle;
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'about_dialog.dart';
@@ -31,15 +33,31 @@ class XisoStudioApp extends StatefulWidget {
 class _XisoStudioAppState extends State<XisoStudioApp> {
   late final AppState _state = widget.state ?? AppState();
 
+  /// Tema calculado uma vez: `ColorScheme.fromSeed` é caro e o MaterialApp só
+  /// é reconstruído quando o idioma muda.
+  static final _scheme = ColorScheme.fromSeed(
+    seedColor: const Color(0xFF52B043),
+    brightness: Brightness.dark,
+  );
+
+  Locale? _idioma;
+
   @override
   void initState() {
     super.initState();
+    _idioma = _state.locale;
     _state.addListener(_rebuild);
     _state.init();
   }
 
+  /// Só o idioma afeta o MaterialApp; log, progresso e resultado são
+  /// reconstruídos pelo Shell, que escuta o estado por conta própria.
   void _rebuild() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    final idioma = _state.locale;
+    if (idioma == _idioma) return;
+    _idioma = idioma;
+    setState(() {});
   }
 
   @override
@@ -51,10 +69,6 @@ class _XisoStudioAppState extends State<XisoStudioApp> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF52B043),
-      brightness: Brightness.dark,
-    );
     return MaterialApp(
       onGenerateTitle: (ctx) => ctx.l10n.appName,
       debugShowCheckedModeBanner: false,
@@ -95,10 +109,26 @@ class _ShellState extends State<Shell> {
   bool _estavaOcupado = false;
   String? _iconeEmCache;
 
+  /// Mesmo nome do canal registrado em linux/runner/my_application.cc.
+  static const _canalArrasto = MethodChannel('xiso/arrasto');
+
+  /// Caminhos soltos na janela; cada página escuta e aplica nos seus campos.
+  final ValueNotifier<List<String>> _arrastados = ValueNotifier(const []);
+
   @override
   void initState() {
     super.initState();
     _state.addListener(_onStateChanged);
+    _canalArrasto.setMethodCallHandler(_aoArrastar);
+  }
+
+  Future<dynamic> _aoArrastar(MethodCall call) async {
+    if (call.method != 'arquivos') return null;
+    final caminhos =
+        (call.arguments as List?)?.whereType<String>().toList() ??
+            const <String>[];
+    if (caminhos.isNotEmpty) _arrastados.value = caminhos;
+    return null;
   }
 
   void _onStateChanged() {
@@ -146,6 +176,8 @@ class _ShellState extends State<Shell> {
 
   @override
   void dispose() {
+    _canalArrasto.setMethodCallHandler(null);
+    _arrastados.dispose();
     _state.removeListener(_onStateChanged);
     super.dispose();
   }
@@ -163,53 +195,93 @@ class _ShellState extends State<Shell> {
     ];
 
     final pages = <Widget>[
-      ExtractPage(state: _state),
-      ListPage(state: _state),
-      CreatePage(state: _state),
-      RewritePage(state: _state),
+      ExtractPage(state: _state, dropped: _arrastados),
+      ListPage(state: _state, dropped: _arrastados),
+      CreatePage(state: _state, dropped: _arrastados),
+      RewritePage(state: _state, dropped: _arrastados),
     ];
 
-    return Scaffold(
-      body: SafeArea(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Sidebar(
-              modes: modes,
-              selected: _mode,
-              onSelect: (i) {
-                if (i == _mode) return;
-                setState(() => _mode = i);
-                // console limpo ao entrar em outro modo (preservado se houver
-                // execução em andamento)
-                _state.resetConsole();
-              },
-              state: _state,
-            ),
-            Expanded(
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          flex: 3,
-                          child: IndexedStack(index: _mode, children: pages),
-                        ),
-                        if (wide)
-                          Expanded(
-                            flex: 2,
-                            child: LogColumn(state: _state),
-                          ),
-                      ],
-                    ),
+    return CallbackShortcuts(
+      bindings: {
+        // Esc interrompe a execução em andamento
+        const SingleActivator(LogicalKeyboardKey.escape): () {
+          if (_state.busy) _state.cancel();
+        },
+        // Ctrl+L limpa o console
+        const SingleActivator(LogicalKeyboardKey.keyL, control: true): () {
+          if (_state.log.isNotEmpty) _state.clearLog();
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          body: SafeArea(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Sidebar(
+                  modes: modes,
+                  selected: _mode,
+                  onSelect: (i) {
+                    if (i == _mode) return;
+                    setState(() => _mode = i);
+                    // console limpo ao entrar em outro modo (preservado se houver
+                    // execução em andamento)
+                    _state.resetConsole();
+                  },
+                  state: _state,
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: wide
+                            ? Row(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Expanded(
+                                    flex: 3,
+                                    child: IndexedStack(
+                                      index: _mode,
+                                      children: pages,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    flex: 2,
+                                    child: LogColumn(state: _state),
+                                  ),
+                                ],
+                              )
+                            : Column(
+                                children: [
+                                  Expanded(
+                                    child: IndexedStack(
+                                      index: _mode,
+                                      children: pages,
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 220,
+                                    child: LogColumn(
+                                      state: _state,
+                                      padding: const EdgeInsets.fromLTRB(
+                                        28,
+                                        12,
+                                        28,
+                                        16,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                      ),
+                      StatusBar(state: _state),
+                    ],
                   ),
-                  StatusBar(state: _state),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -446,8 +518,13 @@ class NavItem extends StatelessWidget {
 }
 
 class LogColumn extends StatelessWidget {
-  const LogColumn({super.key, required this.state});
+  const LogColumn({
+    super.key,
+    required this.state,
+    this.padding = const EdgeInsets.fromLTRB(0, 24, 24, 16),
+  });
   final AppState state;
+  final EdgeInsetsGeometry padding;
 
   /// Exporta o console inteiro (não só o trecho exibido) para um arquivo.
   Future<void> _salvarLog(BuildContext context, AppState state) async {
@@ -462,8 +539,8 @@ class LogColumn extends StatelessWidget {
     final destino = await getSaveLocation(
       suggestedName: logFileName(),
       initialDirectory: inicial,
-      acceptedTypeGroups: const [
-        XTypeGroup(label: 'Text', extensions: ['txt']),
+      acceptedTypeGroups: [
+        XTypeGroup(label: l.filterText, extensions: const ['txt']),
       ],
     );
     if (destino == null) return;
@@ -484,7 +561,7 @@ class LogColumn extends StatelessWidget {
     final t = Theme.of(context);
     final l = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(0, 24, 24, 16),
+      padding: padding,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

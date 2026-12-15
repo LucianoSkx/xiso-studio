@@ -38,14 +38,19 @@ void main() {
       expect(find.text('Criar'), findsWidgets);
       expect(find.text('Otimizar'), findsWidgets);
       // versão do app no rodapé e no selo da barra lateral
-      expect(find.text('v$appVersion'), findsWidgets); // chip do diálogo + rodapé
+      expect(
+        find.text('v$appVersion'),
+        findsWidgets,
+      ); // chip do diálogo + rodapé
       expect(find.text(appVersion), findsOneWidget);
     } finally {
       tmp.deleteSync(recursive: true);
     }
   });
 
-  testWidgets('troca de idioma pela interface traduz os rótulos', (tester) async {
+  testWidgets('troca de idioma pela interface traduz os rótulos', (
+    tester,
+  ) async {
     final tmp = Directory.systemTemp.createTempSync('xiso_lang_');
     try {
       final state = buildState(tmp);
@@ -104,7 +109,9 @@ void main() {
     }
   });
 
-  testWidgets('imagem arrastada para a janela preenche o campo', (tester) async {
+  testWidgets('imagem arrastada para a janela preenche o campo', (
+    tester,
+  ) async {
     final tmp = Directory.systemTemp.createTempSync('xiso_drop_');
     try {
       final state = buildState(tmp);
@@ -162,7 +169,9 @@ void main() {
     }
   });
 
-  testWidgets('botão "Abrir pasta" só aparece quando há destino', (tester) async {
+  testWidgets('botão "Abrir pasta" só aparece quando há destino', (
+    tester,
+  ) async {
     final tmp = Directory.systemTemp.createTempSync('xiso_open_');
     try {
       tester.view.physicalSize = const Size(1400, 900);
@@ -187,7 +196,9 @@ void main() {
     }
   });
 
-  testWidgets('histórico de recentes preenche o campo de imagem', (tester) async {
+  testWidgets('histórico de recentes preenche o campo de imagem', (
+    tester,
+  ) async {
     final tmp = Directory.systemTemp.createTempSync('xiso_recent_');
     try {
       File('${tmp.path}/settings.json').writeAsStringSync(
@@ -209,7 +220,9 @@ void main() {
     }
   });
 
-  testWidgets('diálogo Sobre mostra detalhes e botão do GitHub', (tester) async {
+  testWidgets('diálogo Sobre mostra detalhes e botão do GitHub', (
+    tester,
+  ) async {
     final tmp = Directory.systemTemp.createTempSync('xiso_about_');
     try {
       tester.view.physicalSize = const Size(1400, 900);
@@ -224,14 +237,17 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Detalhes'), findsOneWidget);
-      expect(find.text('v$appVersion'), findsWidgets); // chip do diálogo + rodapé
+      expect(
+        find.text('v$appVersion'),
+        findsWidgets,
+      ); // chip do diálogo + rodapé
       expect(find.text('extract-xiso'), findsWidgets);
       expect(find.text('2.7.1'), findsOneWidget);
-      expect(find.text('Abrir no GitHub'), findsOneWidget);
-      expect(find.byIcon(Icons.code), findsOneWidget);
-      expect(find.text('Licenças'), findsOneWidget);
+      expect(find.text('github.com/LucianoSkx/xiso-studio'), findsOneWidget);
+      expect(find.byIcon(Icons.open_in_browser), findsOneWidget);
+      expect(find.byIcon(Icons.copy_all_outlined), findsOneWidget);
 
-      await tester.tap(find.text('Fechar'));
+      await tester.tapAt(const Offset(5, 5));
       await tester.pumpAndSettle();
       expect(find.text('Detalhes'), findsNothing);
     } finally {
@@ -258,7 +274,9 @@ void main() {
     }
   });
 
-  testWidgets('barra de progresso mostra a contagem de arquivos', (tester) async {
+  testWidgets('barra de progresso mostra a contagem de arquivos', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(

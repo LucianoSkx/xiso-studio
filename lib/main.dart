@@ -7,7 +7,6 @@ import 'package:flutter/services.dart'
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'about_dialog.dart';
-import 'credits_dialog.dart';
 import 'l10n_ext.dart';
 import 'log_export.dart';
 import 'notify.dart';
@@ -126,7 +125,7 @@ class _ShellState extends State<Shell> {
     if (call.method != 'arquivos') return null;
     final caminhos =
         (call.arguments as List?)?.whereType<String>().toList() ??
-            const <String>[];
+        const <String>[];
     if (caminhos.isNotEmpty) _arrastados.value = caminhos;
     return null;
   }
@@ -146,7 +145,8 @@ class _ShellState extends State<Shell> {
     if (!mounted) return;
     final l = context.l10n;
     // só falha merece urgência crítica; cancelar é escolha do usuário
-    final erro = _state.outcome == RunOutcome.failed ||
+    final erro =
+        _state.outcome == RunOutcome.failed ||
         _state.outcome == RunOutcome.error;
     const notifier = DesktopNotifier();
     _caminhoIcone().then((icone) {
@@ -162,7 +162,9 @@ class _ShellState extends State<Shell> {
   Future<String?> _caminhoIcone() async {
     if (_iconeEmCache != null) return _iconeEmCache;
     try {
-      final dados = await rootBundle.load('packaging/icons/xiso-studio-128.png');
+      final dados = await rootBundle.load(
+        'packaging/icons/xiso-studio-128.png',
+      );
       final casa = Platform.environment['HOME'] ?? '.';
       final dir = Directory('$casa/.cache/xiso-studio');
       if (!dir.existsSync()) dir.createSync(recursive: true);
@@ -344,14 +346,17 @@ class Sidebar extends StatelessWidget {
                             l.appName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: t.textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.w800),
+                            style: t.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 6),
                         Container(
-                          padding:
-                              const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 1,
+                          ),
                           decoration: BoxDecoration(
                             color: t.colorScheme.primary.withValues(alpha: .18),
                             borderRadius: BorderRadius.circular(4),
@@ -397,7 +402,9 @@ class Sidebar extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 state.fatalError!,
-                style: t.textTheme.labelSmall?.copyWith(color: t.colorScheme.error),
+                style: t.textTheme.labelSmall?.copyWith(
+                  color: t.colorScheme.error,
+                ),
               ),
             ),
           Row(
@@ -417,16 +424,6 @@ class Sidebar extends StatelessWidget {
                 icon: Icons.folder_outlined,
               ),
               _SideAction(
-                tooltip: l.menuCredits,
-                onPressed: () => showXisoCredits(context, state),
-                icon: Icons.favorite_border,
-              ),
-              _SideAction(
-                tooltip: l.menuGitHub,
-                onPressed: () => abrirUrl(repoSite),
-                icon: Icons.open_in_browser,
-              ),
-              _SideAction(
                 tooltip: l.menuAbout,
                 onPressed: () => showXisoAbout(context, state),
                 icon: Icons.info_outline,
@@ -441,7 +438,11 @@ class Sidebar extends StatelessWidget {
 
 /// Ícone de ação compacto o bastante para caber no rodapé da sidebar.
 class _SideAction extends StatelessWidget {
-  const _SideAction({required this.tooltip, required this.onPressed, required this.icon});
+  const _SideAction({
+    required this.tooltip,
+    required this.onPressed,
+    required this.icon,
+  });
 
   final String tooltip;
   final VoidCallback? onPressed;
@@ -456,7 +457,9 @@ class _SideAction extends StatelessWidget {
       padding: EdgeInsets.zero,
       visualDensity: VisualDensity.compact,
       constraints: const BoxConstraints.tightFor(width: 24, height: 30),
-      style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+      style: IconButton.styleFrom(
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
     );
   }
 }
@@ -489,10 +492,7 @@ class LanguageButton extends StatelessWidget {
       value: value,
       child: Row(
         children: [
-          Icon(
-            selected ? Icons.check : Icons.circle_outlined,
-            size: 16,
-          ),
+          Icon(selected ? Icons.check : Icons.circle_outlined, size: 16),
           const SizedBox(width: 10),
           Text(label),
         ],
@@ -519,7 +519,9 @@ class NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     return Material(
-      color: active ? t.colorScheme.primary.withValues(alpha: .16) : Colors.transparent,
+      color: active
+          ? t.colorScheme.primary.withValues(alpha: .16)
+          : Colors.transparent,
       borderRadius: BorderRadius.circular(9),
       child: InkWell(
         borderRadius: BorderRadius.circular(9),
@@ -531,14 +533,18 @@ class NavItem extends StatelessWidget {
               Icon(
                 icon,
                 size: 18,
-                color: active ? t.colorScheme.primary : t.colorScheme.onSurfaceVariant,
+                color: active
+                    ? t.colorScheme.primary
+                    : t.colorScheme.onSurfaceVariant,
               ),
               const SizedBox(width: 12),
               Text(
                 label,
                 style: t.textTheme.bodyMedium?.copyWith(
                   fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                  color: active ? t.colorScheme.primary : t.colorScheme.onSurface,
+                  color: active
+                      ? t.colorScheme.primary
+                      : t.colorScheme.onSurface,
                 ),
               ),
             ],
@@ -582,9 +588,7 @@ class LogColumn extends StatelessWidget {
         SnackBar(content: Text(l.logSaved(destino.path))),
       );
     } catch (e) {
-      mensageiro.showSnackBar(
-        SnackBar(content: Text(l.logSaveFailed('$e'))),
-      );
+      mensageiro.showSnackBar(SnackBar(content: Text(l.logSaveFailed('$e'))));
     }
   }
 
@@ -662,13 +666,18 @@ String statusMessage(AppLocalizations l, AppState state) {
   return switch (state.outcome) {
     // parado e sem tarefa: rodapé sem texto (a versão da ferramenta já
     // aparece na barra lateral)
-    RunOutcome.none => state.ready
-        ? ''
-        : (state.fatalError == null ? l.statusInitializing : l.statusToolFailed),
-    RunOutcome.ok => state.taskLabel == null
-        ? ''
-        : l.statusDone(state.taskLabel!),
-    RunOutcome.failed => l.statusFailed(state.exitCode ?? -1, state.taskLabel ?? ''),
+    RunOutcome.none =>
+      state.ready
+          ? ''
+          : (state.fatalError == null
+                ? l.statusInitializing
+                : l.statusToolFailed),
+    RunOutcome.ok =>
+      state.taskLabel == null ? '' : l.statusDone(state.taskLabel!),
+    RunOutcome.failed => l.statusFailed(
+      state.exitCode ?? -1,
+      state.taskLabel ?? '',
+    ),
     RunOutcome.cancelled => l.statusCancelled,
     RunOutcome.error => l.statusError(state.errorMessage ?? ''),
   };
@@ -683,8 +692,14 @@ class StatusBar extends StatelessWidget {
     final t = Theme.of(context);
     final l = context.l10n;
     final (icon, color) = switch (state.outcome) {
-      RunOutcome.none => (Icons.circle_outlined, t.colorScheme.onSurfaceVariant),
-      RunOutcome.ok => (Icons.check_circle_outline, t.colorScheme.onSurfaceVariant),
+      RunOutcome.none => (
+        Icons.circle_outlined,
+        t.colorScheme.onSurfaceVariant,
+      ),
+      RunOutcome.ok => (
+        Icons.check_circle_outline,
+        t.colorScheme.onSurfaceVariant,
+      ),
       RunOutcome.failed => (Icons.error_outline, t.colorScheme.error),
       RunOutcome.cancelled => (Icons.cancel_outlined, t.colorScheme.tertiary),
       RunOutcome.error => (Icons.error_outline, t.colorScheme.error),

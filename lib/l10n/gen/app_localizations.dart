@@ -553,12 +553,6 @@ abstract class AppLocalizations {
   /// **'Imagens recentes'**
   String get recentLabel;
 
-  /// Botão que fecha o diálogo
-  ///
-  /// In pt, this message translates to:
-  /// **'Fechar'**
-  String get actionClose;
-
   /// Frase curta abaixo do nome no Sobre
   ///
   /// In pt, this message translates to:
@@ -613,18 +607,6 @@ abstract class AppLocalizations {
   /// **'MIT · feito por LucianoSkx e colaboradores'**
   String get aboutMadeBy;
 
-  /// Botão que abre o repositório do projeto
-  ///
-  /// In pt, this message translates to:
-  /// **'Abrir no GitHub'**
-  String get aboutOpenRepo;
-
-  /// Botão que mostra as licenças de terceiros
-  ///
-  /// In pt, this message translates to:
-  /// **'Licenças'**
-  String get aboutLicenses;
-
   /// Dica do botão que copia as informações
   ///
   /// In pt, this message translates to:
@@ -636,12 +618,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Detalhes copiados'**
   String get aboutCopied;
-
-  /// Texto legal do diálogo de licenças
-  ///
-  /// In pt, this message translates to:
-  /// **'MIT © 2026 LucianoSkx. extract-xiso tem licença própria, ver NOTICE-extract-xiso.txt. Projeto independente, sem vínculo com a Microsoft; Xbox é marca da Microsoft Corporation.'**
-  String get aboutLegal;
 
   /// No description provided for @filterIsoGroup.
   ///
@@ -660,18 +636,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Texto'**
   String get filterText;
-
-  /// Rótulo do botão de Créditos na barra lateral e abaixo das opções do menu
-  ///
-  /// In pt, this message translates to:
-  /// **'Créditos'**
-  String get menuCredits;
-
-  /// Rótulo do botão que abre o repositório do projeto no GitHub
-  ///
-  /// In pt, this message translates to:
-  /// **'GitHub do projeto'**
-  String get menuGitHub;
 
   /// Título do diálogo de Créditos dentro do app
   ///

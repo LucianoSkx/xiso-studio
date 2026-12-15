@@ -109,10 +109,6 @@
   "@recentLabel": {
     "description": "Tooltip of the history button in the image field"
   },
-  "actionClose": "Close",
-  "@actionClose": {
-    "description": "Button that closes the dialog"
-  },
   "aboutTagline": "Xbox XISO images, without the command line",
   "@aboutTagline": {
     "description": "Short line under the name in About"
@@ -149,14 +145,6 @@
   "@aboutMadeBy": {
     "description": "Credit line in About"
   },
-  "aboutOpenRepo": "Open on GitHub",
-  "@aboutOpenRepo": {
-    "description": "Button that opens the project repository"
-  },
-  "aboutLicenses": "Licenses",
-  "@aboutLicenses": {
-    "description": "Button that shows third-party licenses"
-  },
   "aboutCopy": "Copy details",
   "@aboutCopy": {
     "description": "Tooltip of the button that copies the information"
@@ -165,21 +153,9 @@
   "@aboutCopied": {
     "description": "Notice after copying the information"
   },
-  "aboutLegal": "MIT © 2026 LucianoSkx. extract-xiso carries its own license, see NOTICE-extract-xiso.txt. Independent project, not affiliated with Microsoft; Xbox is a trademark of Microsoft Corporation.",
-  "@aboutLegal": {
-    "description": "Legal text shown in the licenses dialog"
-  },
   "filterIsoGroup": "Xbox image (XISO/ISO)",
   "filterIsoOut": "XISO image",
   "filterText": "Text",
-  "menuCredits": "Credits",
-  "@menuCredits": {
-    "description": "Label of the Credits button at the sidebar bottom and menu options"
-  },
-  "menuGitHub": "Project GitHub",
-  "@menuGitHub": {
-    "description": "Label of the button that opens the project repository on GitHub"
-  },
   "creditsTitle": "Credits",
   "@creditsTitle": {
     "description": "Title of the in-app credits dialog"

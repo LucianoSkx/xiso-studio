@@ -280,9 +280,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recentLabel => 'Imágenes recientes';
 
   @override
-  String get actionClose => 'Cerrar';
-
-  @override
   String get aboutTagline => 'Imágenes XISO de Xbox, sin línea de comandos';
 
   @override
@@ -310,20 +307,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get aboutMadeBy => 'MIT · hecho por LucianoSkx y colaboradores';
 
   @override
-  String get aboutOpenRepo => 'Abrir en GitHub';
-
-  @override
-  String get aboutLicenses => 'Licencias';
-
-  @override
   String get aboutCopy => 'Copiar detalles';
 
   @override
   String get aboutCopied => 'Detalles copiados';
-
-  @override
-  String get aboutLegal =>
-      'MIT © 2026 LucianoSkx. extract-xiso tiene su propia licencia, ver NOTICE-extract-xiso.txt. Proyecto independiente, sin vínculo con Microsoft; Xbox es una marca de Microsoft Corporation.';
 
   @override
   String get filterIsoGroup => 'Imagen Xbox (XISO/ISO)';
@@ -333,12 +320,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get filterText => 'Texto';
-
-  @override
-  String get menuCredits => 'Créditos';
-
-  @override
-  String get menuGitHub => 'GitHub del proyecto';
 
   @override
   String get creditsTitle => 'Créditos';

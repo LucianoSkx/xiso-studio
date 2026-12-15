@@ -71,9 +71,12 @@ class _AboutBox extends StatelessWidget {
         children: [
           SizedBox(
             width: 118,
-            child: Text(rotulo, style: t.textTheme.bodySmall?.copyWith(
-              color: t.colorScheme.onSurfaceVariant,
-            )),
+            child: Text(
+              rotulo,
+              style: t.textTheme.bodySmall?.copyWith(
+                color: t.colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
           Expanded(
             child: SelectableText(
@@ -147,10 +150,7 @@ class _AboutBox extends StatelessWidget {
               Text(l.aboutBuildTitle, style: discreto),
               const SizedBox(height: 6),
               linha(l.aboutApp, appVersion),
-              linha(
-                l.aboutTool,
-                state.version.isEmpty ? '—' : state.version,
-              ),
+              linha(l.aboutTool, state.version.isEmpty ? '—' : state.version),
               linha(l.aboutSystem, _plataforma()),
               linha(l.aboutRuntime, _runtime()),
               linha(l.aboutLicense, l.aboutLicenseValue),
@@ -174,40 +174,65 @@ class _AboutBox extends StatelessWidget {
                         ClipboardData(text: aboutInfoText(state)),
                       );
                       if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l.aboutCopied)),
-                      );
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text(l.aboutCopied)));
                     },
                   ),
                 ],
               ),
+              const SizedBox(height: 4),
+              Text(
+                l.creditsThanks,
+                style: t.textTheme.bodySmall?.copyWith(
+                  color: t.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(l.creditExtractXiso, style: t.textTheme.bodySmall),
+              Text(l.creditFlutter, style: t.textTheme.bodySmall),
+              Text(l.creditGtk, style: t.textTheme.bodySmall),
+              const SizedBox(height: 8),
+              Text(
+                l.creditXboxNotice,
+                style: t.textTheme.bodySmall?.copyWith(
+                  color: t.colorScheme.onSurfaceVariant,
+                ),
+              ),
               const Divider(height: 20),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                alignment: WrapAlignment.end,
-                children: [
-                  FilledButton.tonalIcon(
-                    onPressed: () => abrirUrl(repoSite),
-                    icon: const Icon(Icons.code, size: 16),
-                    label: Text(l.aboutOpenRepo),
-                  ),
-                  Builder(
-                    builder: (inner) => TextButton(
-                      onPressed: () => showAboutDialog(
-                        context: inner,
-                        applicationName: l.appName,
-                        applicationVersion: appVersion,
-                        applicationLegalese: l.aboutLegal,
-                      ),
-                      child: Text(l.aboutLicenses),
+              Align(
+                alignment: Alignment.centerRight,
+                child: InkWell(
+                  onTap: () => abrirUrl(repoSite),
+                  borderRadius: BorderRadius.circular(6),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 4,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.open_in_browser,
+                          size: 15,
+                          color: t.colorScheme.primary,
+                        ),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            repoSite.replaceFirst('https://', ''),
+                            overflow: TextOverflow.ellipsis,
+                            style: t.textTheme.bodySmall?.copyWith(
+                              color: t.colorScheme.primary,
+                              decoration: TextDecoration.underline,
+                              decorationColor: t.colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  TextButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text(l.actionClose),
-                  ),
-                ],
+                ),
               ),
             ],
           ),

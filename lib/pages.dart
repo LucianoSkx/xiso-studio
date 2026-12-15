@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/material.dart';
 
 import 'args.dart';
@@ -471,6 +470,7 @@ class _CreatePageState extends State<CreatePage> {
 
   Future<void> _start() async {
     final state = widget.state;
+    final l = context.l10n;
     final total = await countFilesInDir(
       _source!,
       skipSystemUpdate: _skipSystemUpdate,
@@ -483,7 +483,7 @@ class _CreatePageState extends State<CreatePage> {
     );
     await state.run(
       args,
-      label: context.l10n.createLabel(baseName(_out!)),
+      label: l.createLabel(baseName(_out!)),
       totalFiles: total,
     );
     state.setOutputDir(File(_out!).parent.path);

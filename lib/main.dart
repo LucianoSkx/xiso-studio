@@ -81,7 +81,7 @@ class _XisoStudioAppState extends State<XisoStudioApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: ThemeData(
-        colorScheme: scheme,
+        colorScheme: _scheme,
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFF14161C),
         inputDecorationTheme: const InputDecorationTheme(

@@ -43,9 +43,10 @@ nothing installed at runtime.
 - **Editable paths** — paste a path or use the file dialog, whichever is faster.
 - **Drag & drop** — drop images on the window (or a folder on the Create page)
   and they fill the current page.
-- **Live log + cancel** — stdout/stderr streamed into the UI, `SIGTERM` on demand.
-  The console follows the newest line, clears itself when you switch modes, and
-  the whole session can be exported with **Save log** (`.txt`).
+- **Live log + cancel** — stdout/stderr streamed into the UI, `SIGTERM` on demand
+  (`Esc`). The console is copyable, follows the newest line, clears itself when
+  you switch modes (`Ctrl+L` clears it too), and the whole session can be
+  exported with **Save log** (`.txt`).
 - **Desktop notification when a run ends** — success or failure, so you can leave
   the window in the background during a long extraction.
 - **Open folder** — after a run finishes, one click reveals the files it wrote.
@@ -64,11 +65,11 @@ Published builds live under [Releases](https://github.com/LucianoSkx/xiso-studio
 Once a release is out:
 
 ```bash
-# troque 1.0.0 pela versão que quiser (o nome do arquivo tem a versão)
-curl -L -o XISO-Studio-1.0.0-x86_64.AppImage \
-  https://github.com/LucianoSkx/xiso-studio/releases/download/v1.0.0/XISO-Studio-1.0.0-x86_64.AppImage
-chmod +x XISO-Studio-1.0.0-x86_64.AppImage
-./XISO-Studio-1.0.0-x86_64.AppImage
+# troque 1.0.1 pela versão que quiser (o nome do arquivo tem a versão)
+curl -L -o XISO-Studio-1.0.1-x86_64.AppImage \
+  https://github.com/LucianoSkx/xiso-studio/releases/download/v1.0.1/XISO-Studio-1.0.1-x86_64.AppImage
+chmod +x XISO-Studio-1.0.1-x86_64.AppImage
+./XISO-Studio-1.0.1-x86_64.AppImage
 ```
 
 Each release ships `XISO-Studio-<version>-x86_64.AppImage` and its
@@ -77,7 +78,7 @@ Each release ships `XISO-Studio-<version>-x86_64.AppImage` and its
 only the changed blocks instead of the whole 10 MB:
 
 ```bash
-appimageupdatetool XISO-Studio-1.0.0-x86_64.AppImage
+appimageupdatetool XISO-Studio-1.0.1-x86_64.AppImage
 ```
 
 No release yet? Build it from source — same result, no dependencies on the target
@@ -151,7 +152,7 @@ Options that mirror the CLI:
 ## How it works
 
 ```
-XISO-Studio-1.0.0-x86_64.AppImage  ← one ELF: runtime + squashfs (+ .zsync)
+XISO-Studio-1.0.1-x86_64.AppImage  ← one ELF: runtime + squashfs (+ .zsync)
 └── usr/bin/
     ├── xiso_studio           ← Flutter runner
     ├── data/                 ← assets, fonts, icudtl

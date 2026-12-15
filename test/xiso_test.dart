@@ -1,10 +1,16 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:xiso_studio/version.dart';
 import 'package:xiso_studio/xiso.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('o cache da ferramenta embarcada carrega a versão do app', () async {
+    final exe = await ensureExtractXiso();
+    expect(exe, endsWith('/extract-xiso-$appVersion'));
+  });
 
   test('a ferramenta embarcada é extraída e roda o extract-xiso real', () async {
     final exe = await ensureExtractXiso();

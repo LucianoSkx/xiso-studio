@@ -92,7 +92,7 @@ void main() {
   });
 
   group('contagem de arquivos', () {
-    test('conta arquivos recursivamente e ignora \$SystemUpdate', () {
+    test('conta arquivos recursivamente e ignora \$SystemUpdate', () async {
       final tmp = Directory.systemTemp.createTempSync('xiso_count_');
       try {
         File('${tmp.path}/a.bin').writeAsStringSync('a');
@@ -101,8 +101,9 @@ void main() {
         Directory('${tmp.path}/\$SystemUpdate').createSync();
         File('${tmp.path}/\$SystemUpdate/update.xbe').writeAsStringSync('c');
 
-        expect(countFilesInDir(tmp.path), 3);
-        expect(countFilesInDir(tmp.path, skipSystemUpdate: true), 2);
+        expect(await countFilesInDir(tmp.path), 3);
+        expect(await countFilesInDir(tmp.path, skipSystemUpdate: true), 2);
+        expect(await countFilesInDir('${tmp.path}/nao-existe'), 0);
       } finally {
         tmp.deleteSync(recursive: true);
       }

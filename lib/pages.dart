@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/material.dart';
 
 import 'args.dart';
@@ -9,32 +10,38 @@ import 'state.dart';
 import 'widgets.dart';
 import 'xiso.dart';
 
-const _isoGroup = XTypeGroup(
-  label: 'Xbox image (XISO/ISO)',
-  extensions: ['iso', 'xiso'],
+/// Extensões aceitas como imagem de disco de Xbox.
+bool _pareceIso(String caminho) {
+  final c = caminho.toLowerCase();
+  return c.endsWith('.iso') || c.endsWith('.xiso');
+}
+
+XTypeGroup _isoGroup(AppLocalizations l) => XTypeGroup(
+  label: l.filterIsoGroup,
+  extensions: const ['iso', 'xiso'],
 );
 
-const _isoOutGroup = XTypeGroup(
-  label: 'XISO image',
-  extensions: ['iso'],
+XTypeGroup _isoOutGroup(AppLocalizations l) => XTypeGroup(
+  label: l.filterIsoOut,
+  extensions: const ['iso'],
 );
 
-Future<String?> pickIsoFile() async {
-  final f = await openFile(acceptedTypeGroups: const [_isoGroup]);
+Future<String?> pickIsoFile(AppLocalizations l) async {
+  final f = await openFile(acceptedTypeGroups: [_isoGroup(l)]);
   return f?.path;
 }
 
-Future<List<String>> pickIsoFiles() async {
-  final files = await openFiles(acceptedTypeGroups: const [_isoGroup]);
+Future<List<String>> pickIsoFiles(AppLocalizations l) async {
+  final files = await openFiles(acceptedTypeGroups: [_isoGroup(l)]);
   return files.map((f) => f.path).toList();
 }
 
 Future<String?> pickDirectory() => getDirectoryPath();
 
-Future<String?> pickSaveIso(String suggested) async {
+Future<String?> pickSaveIso(AppLocalizations l, String suggested) async {
   final loc = await getSaveLocation(
     suggestedName: suggested,
-    acceptedTypeGroups: const [_isoOutGroup],
+    acceptedTypeGroups: [_isoOutGroup(l)],
   );
   return loc?.path;
 }
@@ -137,8 +144,9 @@ class PageFrame extends StatelessWidget {
 }
 
 class ExtractPage extends StatefulWidget {
-  const ExtractPage({super.key, required this.state});
+  const ExtractPage({super.key, required this.state, this.dropped});
   final AppState state;
+  final ValueNotifier<List<String>>? dropped;
 
   @override
   State<ExtractPage> createState() => _ExtractPageState();
@@ -149,6 +157,25 @@ class _ExtractPageState extends State<ExtractPage> {
   String? _outDir;
   bool _skipSystemUpdate = true;
   bool _perIsoFolder = true;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.dropped?.addListener(_aplicarArrasto);
+  }
+
+  @override
+  void dispose() {
+    widget.dropped?.removeListener(_aplicarArrasto);
+    super.dispose();
+  }
+
+  /// Imagens soltas na janela substituem a seleção da página.
+  void _aplicarArrasto() {
+    if (widget.state.busy) return;
+    final imagens = widget.dropped!.value.where(_pareceIso).toList();
+    if (imagens.isNotEmpty) _setFiles(imagens);
+  }
 
   void _setFiles(List<String> files) {
     setState(() {
@@ -161,46 +188,52 @@ class _ExtractPageState extends State<ExtractPage> {
   Future<void> _start() async {
     final state = widget.state;
     final l = context.l10n;
+    final batch = _files.length > 1;
     var ok = true;
-    for (var i = 0; i < _files.length; i++) {
-      final iso = _files[i];
-      final target = _outDir == null
-          ? null
-          : extractTargetFor(
-              outDir: _outDir!,
-              isoBaseName: baseName(iso),
-              totalFiles: _files.length,
-              perIsoFolder: _perIsoFolder,
-            );
-      final args = buildExtractArgs(
-        iso: iso,
-        outDir: target,
-        skipSystemUpdate: _skipSystemUpdate,
-      );
-      final total = state.exe == null
-          ? null
-          : await countXisoEntries(state.exe!, iso);
-      final label = _files.length > 1
-          ? l.extractMulti(i + 1, _files.length, baseName(iso))
-          : l.extractSingle(baseName(iso));
-      await state.run(
-        args,
-        label: label,
-        totalFiles: total,
-        clearLog: i == 0,
-      );
-      state.setOutputDir(state.outcome == RunOutcome.ok
-          ? (target ?? Directory.current.path)
-          : null);
-      if (state.outcome != RunOutcome.ok) {
-        ok = false;
-        break;
+    if (batch) state.beginBatch();
+    try {
+      for (var i = 0; i < _files.length; i++) {
+        final iso = _files[i];
+        final target = _outDir == null
+            ? null
+            : extractTargetFor(
+                outDir: _outDir!,
+                isoBaseName: baseName(iso),
+                totalFiles: _files.length,
+                perIsoFolder: _perIsoFolder,
+              );
+        final args = buildExtractArgs(
+          iso: iso,
+          outDir: target,
+          skipSystemUpdate: _skipSystemUpdate,
+        );
+        final total = state.exe == null
+            ? null
+            : await countXisoEntries(state.exe!, iso);
+        final label = _files.length > 1
+            ? l.extractMulti(i + 1, _files.length, baseName(iso))
+            : l.extractSingle(baseName(iso));
+        await state.run(
+          args,
+          label: label,
+          totalFiles: total,
+          clearLog: i == 0,
+        );
+        state.setOutputDir(state.outcome == RunOutcome.ok
+            ? (target ?? Directory.current.path)
+            : null);
+        if (state.outcome != RunOutcome.ok) {
+          ok = false;
+          break;
+        }
       }
-    }
-    if (ok && _files.length > 1) {
-      state.setOutcome(RunOutcome.ok);
-      state.taskLabel = l.doneAllExtract(_files.length);
-      state.setOutputDir(null);
+      if (ok && batch) {
+        state.taskLabel = l.doneAllExtract(_files.length);
+        state.setOutcome(RunOutcome.ok);
+        state.setOutputDir(_outDir ?? Directory.current.path);
+      }
+    } finally {
+      if (batch) state.endBatch();
     }
   }
 
@@ -231,7 +264,7 @@ class _ExtractPageState extends State<ExtractPage> {
                 recentLabel: l.recentLabel,
                 onChanged: (v) => _setFiles(v.trim().isEmpty ? [] : [v.trim()]),
                 onPick: () async {
-                  final files = await pickIsoFiles();
+                  final files = await pickIsoFiles(l);
                   if (files.isNotEmpty) _setFiles(files);
                 },
                 onClear: _files.isEmpty ? null : () => _setFiles([]),
@@ -296,8 +329,9 @@ class _ExtractPageState extends State<ExtractPage> {
 }
 
 class ListPage extends StatefulWidget {
-  const ListPage({super.key, required this.state});
+  const ListPage({super.key, required this.state, this.dropped});
   final AppState state;
+  final ValueNotifier<List<String>>? dropped;
 
   @override
   State<ListPage> createState() => _ListPageState();
@@ -306,6 +340,25 @@ class ListPage extends StatefulWidget {
 class _ListPageState extends State<ListPage> {
   String? _iso;
   int? _entries;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.dropped?.addListener(_aplicarArrasto);
+  }
+
+  @override
+  void dispose() {
+    widget.dropped?.removeListener(_aplicarArrasto);
+    super.dispose();
+  }
+
+  void _aplicarArrasto() {
+    if (widget.state.busy) return;
+    final imagens = widget.dropped!.value.where(_pareceIso);
+    if (imagens.isEmpty) return;
+    setState(() => _iso = imagens.first);
+  }
 
   Future<void> _start() async {
     final state = widget.state;
@@ -341,7 +394,7 @@ class _ListPageState extends State<ListPage> {
                 onChanged: (v) =>
                     setState(() => _iso = v.trim().isEmpty ? null : v.trim()),
                 onPick: () async {
-                  final f = await pickIsoFile();
+                  final f = await pickIsoFile(l);
                   if (f != null) setState(() => _iso = f);
                 },
                 onClear: () => setState(() => _iso = null),
@@ -377,8 +430,9 @@ class _ListPageState extends State<ListPage> {
 }
 
 class CreatePage extends StatefulWidget {
-  const CreatePage({super.key, required this.state});
+  const CreatePage({super.key, required this.state, this.dropped});
   final AppState state;
+  final ValueNotifier<List<String>>? dropped;
 
   @override
   State<CreatePage> createState() => _CreatePageState();
@@ -390,9 +444,37 @@ class _CreatePageState extends State<CreatePage> {
   bool _skipSystemUpdate = true;
   bool _noPatch = false;
 
+  @override
+  void initState() {
+    super.initState();
+    widget.dropped?.addListener(_aplicarArrasto);
+  }
+
+  @override
+  void dispose() {
+    widget.dropped?.removeListener(_aplicarArrasto);
+    super.dispose();
+  }
+
+  /// Uma pasta solta vira a origem; a imagem de saída ganha o nome dela.
+  void _aplicarArrasto() {
+    if (widget.state.busy) return;
+    final caminhos = widget.dropped!.value;
+    if (caminhos.isEmpty) return;
+    final caminho = caminhos.first;
+    if (!Directory(caminho).existsSync()) return;
+    setState(() {
+      _source = caminho;
+      _out ??= '${Directory.current.path}/${baseName(caminho)}.iso';
+    });
+  }
+
   Future<void> _start() async {
     final state = widget.state;
-    final total = countFilesInDir(_source!, skipSystemUpdate: _skipSystemUpdate);
+    final total = await countFilesInDir(
+      _source!,
+      skipSystemUpdate: _skipSystemUpdate,
+    );
     final args = buildCreateArgs(
       sourceDir: _source!,
       outIso: _out!,
@@ -454,7 +536,7 @@ class _CreatePageState extends State<CreatePage> {
                 onPick: () async {
                   final suggested =
                       _source == null ? 'game.iso' : '${baseName(_source!)}.iso';
-                  final p = await pickSaveIso(suggested);
+                  final p = await pickSaveIso(l, suggested);
                   if (p != null) setState(() => _out = p);
                 },
                 onClear: () => setState(() => _out = null),
@@ -486,8 +568,9 @@ class _CreatePageState extends State<CreatePage> {
 }
 
 class RewritePage extends StatefulWidget {
-  const RewritePage({super.key, required this.state});
+  const RewritePage({super.key, required this.state, this.dropped});
   final AppState state;
+  final ValueNotifier<List<String>>? dropped;
 
   @override
   State<RewritePage> createState() => _RewritePageState();
@@ -498,34 +581,63 @@ class _RewritePageState extends State<RewritePage> {
   String? _outDir;
   bool _deleteOld = false;
 
+  @override
+  void initState() {
+    super.initState();
+    widget.dropped?.addListener(_aplicarArrasto);
+  }
+
+  @override
+  void dispose() {
+    widget.dropped?.removeListener(_aplicarArrasto);
+    super.dispose();
+  }
+
+  void _aplicarArrasto() {
+    if (widget.state.busy) return;
+    final imagens = widget.dropped!.value.where(_pareceIso).toList();
+    if (imagens.isEmpty) return;
+    setState(() {
+      _files
+        ..clear()
+        ..addAll(imagens);
+    });
+  }
+
   Future<void> _start() async {
     final state = widget.state;
     final l = context.l10n;
+    final batch = _files.length > 1;
     for (final f in _files) {
       state.rememberImage(f);
     }
-    for (var i = 0; i < _files.length; i++) {
-      final args = buildRewriteArgs(
-        iso: _files[i],
-        outDir: _outDir,
-        deleteOld: _deleteOld,
-      );
-      final total = state.exe == null
-          ? null
-          : await countXisoEntries(state.exe!, _files[i]);
-      final label = _files.length > 1
-          ? l.optimizeMulti(i + 1, _files.length, baseName(_files[i]))
-          : l.optimizeSingle(baseName(_files[i]));
-      await state.run(
-        args,
-        label: label,
-        totalFiles: total,
-        clearLog: i == 0,
-      );
-      if (state.outcome == RunOutcome.ok) {
-        state.setOutputDir(_outDir ?? File(_files[i]).parent.path);
+    if (batch) state.beginBatch();
+    try {
+      for (var i = 0; i < _files.length; i++) {
+        final args = buildRewriteArgs(
+          iso: _files[i],
+          outDir: _outDir,
+          deleteOld: _deleteOld,
+        );
+        final total = state.exe == null
+            ? null
+            : await countXisoEntries(state.exe!, _files[i]);
+        final label = _files.length > 1
+            ? l.optimizeMulti(i + 1, _files.length, baseName(_files[i]))
+            : l.optimizeSingle(baseName(_files[i]));
+        await state.run(
+          args,
+          label: label,
+          totalFiles: total,
+          clearLog: i == 0,
+        );
+        if (state.outcome == RunOutcome.ok) {
+          state.setOutputDir(_outDir ?? File(_files[i]).parent.path);
+        }
+        if (state.outcome != RunOutcome.ok) break;
       }
-      if (state.outcome != RunOutcome.ok) break;
+    } finally {
+      if (batch) state.endBatch();
     }
   }
 
@@ -558,7 +670,7 @@ class _RewritePageState extends State<RewritePage> {
                   if (v.trim().isNotEmpty) _files.add(v.trim());
                 }),
                 onPick: () async {
-                  final files = await pickIsoFiles();
+                  final files = await pickIsoFiles(l);
                   if (files.isNotEmpty) {
                     setState(() {
                       _files

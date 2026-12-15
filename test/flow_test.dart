@@ -17,6 +17,10 @@ void main() {
     await tester.runAsync(() async {
       final tmp = Directory.systemTemp.createTempSync('xiso_e2e_');
       try {
+        tester.view.physicalSize = const Size(1400, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
         final exe = await ensureExtractXiso();
         final iso = await _makeIso(exe, tmp.path);
         final out = '${tmp.path}/out';
@@ -63,6 +67,10 @@ void main() {
     await tester.runAsync(() async {
       final tmp = Directory.systemTemp.createTempSync('xiso_create_');
       try {
+        tester.view.physicalSize = const Size(1400, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
         final src = Directory('${tmp.path}/jogo')..createSync();
         File('${src.path}/default.xbe').writeAsStringSync('hello');
         File('${src.path}/level1.bin').writeAsBytesSync(List.filled(2048, 3));

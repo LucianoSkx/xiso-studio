@@ -23,9 +23,15 @@
   <img src="docs/screenshot.png" width="760" alt="XISO Studio — Extract page"/>
 </p>
 
----
+<p align="center">
+  <a href="docs/screenshot.png">Screenshot</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-## Why
+---
 
 `extract-xiso` is the standard tool for Xbox disc images, but it is
 command-line only: remembering `-x`, `-l`, `-c`, `-r`, `-d`, `-s`, `-m`, `-D`
@@ -35,80 +41,58 @@ nothing installed at runtime.
 
 ## Highlights
 
-- **Four modes, zero flags to memorize** — Extract, List, Create, Optimize.
-- **Real progress bar** — the app pre-counts entries with `-l` and then counts
-  finished files, so you see `246 / 324 files` instead of a spinner.
+- **Four modes** — Extract, List, Create and Optimize, with no flags to memorize.
 - **Batches** — select many images at once; each one can extract into its own
   subfolder.
-- **Editable paths** — paste a path or use the file dialog, whichever is faster.
 - **Drag & drop** — drop images on the window (or a folder on the Create page)
   and they fill the current page.
-- **Live log + cancel** — stdout/stderr streamed into the UI, `SIGTERM` on demand
-  (`Esc`). The console is copyable, follows the newest line, clears itself when
-  you switch modes (`Ctrl+L` clears it too), and the whole session can be
-  exported with **Save log** (`.txt`).
-- **Desktop notification when a run ends** — success or failure, so you can leave
-  the window in the background during a long extraction.
+- **Live log + cancel** — stdout/stderr streamed into the UI, `SIGTERM` on
+  demand (`Esc`), a copyable console that follows the newest line
+  (`Ctrl+L` clears it), and **Save log** to export the session as `.txt`.
+- **Desktop notification** — the run result is announced when it ends, so the
+  window can stay in the background.
 - **Open folder** — after a run finishes, one click reveals the files it wrote.
-- **Recent images** — the last eight images you used, one click away in the image
-  field (stored in `~/.config/xiso-studio/settings.json`).
+- **Recent images** — the last eight images you used, one click away in the
+  image field (stored in `~/.config/xiso-studio/settings.json`).
+- **Credits and repository** — permanent footer buttons open the in-app credits
+  dialog and the upstream GitHub repository.
 - **Three languages** — English, Português (BR) and Español, switchable in-app
   and remembered between sessions.
-- **One file to ship** — the `extract-xiso` binary is embedded and unpacked to
-  `~/.cache/xiso-studio/` on first run.
+- **One file to ship** — the embedded `extract-xiso` is cached per app version
+  under `~/.cache/xiso-studio/extract-xiso-<version>`, so upgrades never reuse a
+  stale binary.
 
 ## Install
 
-### 1. Download the single ELF
+### Option A — release build
 
-Published builds live under [Releases](https://github.com/LucianoSkx/xiso-studio/releases).
-Once a release is out:
+Every release publishes `XISO-Studio-<version>-x86_64.AppImage` and its
+`.zsync` sidecar. Download the latest one from
+[Releases](https://github.com/LucianoSkx/xiso-studio/releases/latest):
 
 ```bash
-# troque 1.0.1 pela versão que quiser (o nome do arquivo tem a versão)
-curl -L -o XISO-Studio-1.0.1-x86_64.AppImage \
-  https://github.com/LucianoSkx/xiso-studio/releases/download/v1.0.1/XISO-Studio-1.0.1-x86_64.AppImage
-chmod +x XISO-Studio-1.0.1-x86_64.AppImage
-./XISO-Studio-1.0.1-x86_64.AppImage
+VERSION=1.0.1   # replace with the release you want
+curl -L -o "XISO-Studio-$VERSION-x86_64.AppImage" \
+  "https://github.com/LucianoSkx/xiso-studio/releases/download/v$VERSION/XISO-Studio-$VERSION-x86_64.AppImage"
+chmod +x "XISO-Studio-$VERSION-x86_64.AppImage"
+./XISO-Studio-$VERSION-x86_64.AppImage
 ```
 
-Each release ships `XISO-Studio-<version>-x86_64.AppImage` and its
-`…AppImage.zsync`. The AppImage embeds update information, so
+The AppImage embeds update information, so
 [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) can fetch
-only the changed blocks instead of the whole 10 MB:
+only the changed blocks instead of the whole ~10 MB:
 
 ```bash
-appimageupdatetool XISO-Studio-1.0.1-x86_64.AppImage
+appimageupdatetool "XISO-Studio-$VERSION-x86_64.AppImage"
 ```
 
-No release yet? Build it from source — same result, no dependencies on the target
-machine.
+To add a menu entry and icons, clone the repository and run
+`./packaging/install.sh` (see Option B): it installs the AppImage under
+`~/AppImages`, copies every icon size into `~/.local/share/icons/hicolor`,
+writes the `.desktop` file and refreshes the GTK and KDE caches. If your panel
+keeps an older icon, restart it once with `plasmashell --replace &`.
 
-Optional: hook it into your application menu
-
-```bash
-mkdir -p ~/.local/bin ~/.local/share/applications
-mv "$(ls -td XISO-Studio-*-x86_64.AppImage 2>/dev/null | head -n1)" ~/.local/bin/
-cat > ~/.local/share/applications/xiso-studio.desktop <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=XISO Studio
-Exec="/home/$USER/.local/bin/$(ls -td XISO-Studio-*-x86_64.AppImage 2>/dev/null | head -n1)" %F
-Icon=xiso-studio
-Terminal=false
-Categories=Utility;FileTools;
-EOF
-```
-
-After building from source, `./packaging/install.sh` does the same thing and goes
-further: it installs the AppImage in `~/AppImages`, copies every icon size into
-`~/.local/share/icons/hicolor`, writes the menu entry and refreshes the icon and
-menu caches (GTK and KDE). If your panel keeps showing an older icon after an
-update, restart it once with `plasmashell --replace &`.
-
-Requirements: Linux x86_64, X11 or Wayland, OpenGL. No other packages.
-
-### 2. Build from source
+### Option B — build from source
 
 ```bash
 git clone https://github.com/LucianoSkx/xiso-studio.git
@@ -124,10 +108,13 @@ flutter build linux --release     # bundle in build/linux/x64/release/bundle
 Toolchain: Flutter (Linux desktop), `cmake`, `ninja`, `clang`, `libgtk-3-dev`,
 `squashfs-tools`, `curl`.
 
-## Using it
+**Requirements:** Linux x86_64, X11 or Wayland, OpenGL. No other runtime
+packages.
 
-| Mode | What it does | Tool flags |
-|------|--------------|------------|
+## Usage
+
+| Mode | What it does | Flags |
+|------|--------------|-------|
 | **Extract** | Expands one or more images into folders | `-x`, `-s`, `-d` |
 | **List** | Shows the file tree without extracting anything | `-l` |
 | **Create** | Builds a new image from a folder of game files | `-c`, `-s`, `-m` |
@@ -185,24 +172,33 @@ missing keys, empty strings or mismatched `{placeholders}`.
 ## Development
 
 ```
-lib/main.dart      app shell: theme, sidebar, log panel, status bar, language menu
-lib/pages.dart     the four mode pages
-lib/widgets.dart   PathPicker, OptionTile, LogPanel, ProgressStrip
-lib/state.dart     AppState: run orchestration, progress, log, cancel
-lib/args.dart      pure argument builders (unit-tested)
-lib/xiso.dart      embedded-tool extraction, process runner, progress parsing
-lib/settings.dart  persisted preferences
-lib/l10n/          ARB sources + generated localizations
-assets/bin/        the statically linked extract-xiso
-packaging/         AppImage build + install scripts, icon source (SVG → PNGs)
+lib/main.dart          app shell: theme, sidebar, log panel, status bar, shortcuts
+lib/pages.dart         the four mode pages
+lib/widgets.dart       PathPicker, OptionTile, LogPanel, ProgressStrip
+lib/about_dialog.dart  About dialog and the repository helper
+lib/credits_dialog.dart in-app credits with the project acknowledgements
+lib/state.dart         AppState: run orchestration, progress, log, cancel
+lib/args.dart          pure argument builders (unit-tested)
+lib/xiso.dart          embedded-tool extraction, process runner, progress parsing
+lib/settings.dart      persisted preferences
+lib/l10n/              ARB sources + generated localizations
+assets/bin/            the statically linked extract-xiso
+packaging/             AppImage build + install scripts, icon source (SVG → PNGs)
 ```
 
 ## Quality
 
 ```bash
-flutter analyze     # check passed via CI ubuntu-24.04
-flutter test        # all tests pass (green in Actions, suite runs state_test etc.)
+flutter analyze    # must report no issues
+flutter test       # full suite; the CI runs both on every push
 ```
+
+`ci.yml` runs `flutter analyze` plus the whole suite on Ubuntu 24.04 with
+Flutter stable; a red check blocks the merge. `release.yml` is dispatched
+manually (Actions → *Release* → *Run workflow* with the version as input),
+builds the AppImage and publishes the `v<version>` release. Bump
+`pubspec.yaml` and `lib/version.dart` together — `version_test` enforces they
+match.
 
 | Suite | Covers |
 |---|---|
@@ -210,24 +206,20 @@ flutter test        # all tests pass (green in Actions, suite runs state_test et
 | `progress_test` | parsing real tool output: per-file lines, summaries, `\r` chunks |
 | `l10n_test` | identical keys, no empty strings, matching placeholders across locales |
 | `version_test` | displayed version equals `pubspec.yaml` |
+| `state_test` | batching keeps one run busy and one notification; cancel survives |
+| `log_panel_test` | console scrolls to the newest line and truncates old ones |
 | `widget_test` | shell renders, language switch (pt→en→es, persisted), progress bar |
 | `flow_test` | end-to-end through the UI: type paths, click Extract, verify files on disk; Create a real XISO and list it back |
 | `xiso_test` | embedded tool extraction, create/list/extract against a real image |
 
-GitHub Actions runs `flutter analyze` and the whole suite on every push
-([`ci.yml`](.github/workflows/ci.yml)).
-
-Publishing is **manual on purpose**: Actions → *Release* → *Run workflow*, with the
-version as input. That builds the AppImage and creates the `v<version>` release
-([`release.yml`](.github/workflows/release.yml)). Bump `pubspec.yaml` and
-`lib/version.dart` together first — a test keeps them in sync.
-
 ## Troubleshooting
 
-**`AppImages require FUSE to run`** — install `fuse2`/`libfuse2`, or run `./dist/XISO-Studio-<VERSÃO>-x86_64.AppImage --appimage-extract-and-run`.
+**`AppImages require FUSE to run`** — install `fuse2`/`libfuse2`, or run
+`./XISO-Studio-<version>-x86_64.AppImage --appimage-extract-and-run`.
 
 **Nothing happens on Wayland** — the app uses the native Wayland backend; if your
-compositor has issues, force XWayland with `GDK_BACKEND=x11 ./XISO-Studio-<version>-x86_64.AppImage`.
+compositor has issues, force XWayland with
+`GDK_BACKEND=x11 ./XISO-Studio-<version>-x86_64.AppImage`.
 
 **`extract-xiso: cannot execute`** — delete the cache with
 `rm -rf ~/.cache/xiso-studio` and start the app again; the embedded binary is

@@ -332,7 +332,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get creditExtractXiso =>
-      'extract-xiso - binário CLI embutido que expande imagens XISO/ISO das gôndolas da Xbox.';
+      'extract-xiso - binário CLI embutido que expande imagens XISO/ISO dos discos da Xbox.';
 
   @override
   String get creditFlutter =>

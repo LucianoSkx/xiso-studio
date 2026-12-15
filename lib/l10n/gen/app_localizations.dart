@@ -658,7 +658,7 @@ abstract class AppLocalizations {
   /// Agradecimento ao projeto extract-xiso
   ///
   /// In pt, this message translates to:
-  /// **'extract-xiso - binário CLI embutido que expande imagens XISO/ISO das gôndolas da Xbox.'**
+  /// **'extract-xiso - binário CLI embutido que expande imagens XISO/ISO dos discos da Xbox.'**
   String get creditExtractXiso;
 
   /// Agradecimento ao framework Flutter

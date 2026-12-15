@@ -68,10 +68,6 @@ DESK
 cp "$APPDIR/xiso-studio.desktop" \
    "$APPDIR/usr/share/applications/xiso-studio.desktop"
 
-# a versão do metadado AppStream vem do mesmo lugar que o nome do AppImage
-sed -i "s/<release version=\"[^\"]*\"/<release version=\"$VERSION\"/" \
-  "$APPDIR/usr/share/metainfo/xiso-studio.appdata.xml"
-
 cat > "$APPDIR/usr/share/metainfo/xiso-studio.appdata.xml" <<'META'
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
@@ -91,6 +87,10 @@ cat > "$APPDIR/usr/share/metainfo/xiso-studio.appdata.xml" <<'META'
   </releases>
 </component>
 META
+
+# a versão do metadado AppStream vem do mesmo lugar que o nome do AppImage
+sed -i "s/<release version=\"[^\"]*\" date=\"[^\"]*\"/<release version=\"$VERSION\" date=\"$(date +%F)\"/" \
+  "$APPDIR/usr/share/metainfo/xiso-studio.appdata.xml"
 
 echo "==> 3/5  obtendo o runtime do AppImage"
 RUNTIME="$ROOT/packaging/runtime-x86_64"

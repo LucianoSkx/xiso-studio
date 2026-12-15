@@ -94,7 +94,9 @@ class _CreditsBox extends StatelessWidget {
         ],
       ),
       content: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 520),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width < 560 ? MediaQuery.of(context).size.width - 32 : 520,
+        ),
         child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: rows)),
       ),
       actions: [

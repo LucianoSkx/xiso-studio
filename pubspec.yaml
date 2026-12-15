@@ -27,3 +27,4 @@ flutter:
     - assets/bin/extract-xiso
     - packaging/icons/xiso-studio-128.png
     - packaging/icons/xiso-studio-256.png
+    - packaging/icons/github-96.png

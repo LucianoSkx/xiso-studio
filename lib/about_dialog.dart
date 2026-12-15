@@ -409,14 +409,7 @@ class _Footer extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Flexible(
-            child: _LinkChip(
-              icon: Icons.code,
-              label: repoSite.replaceFirst('https://', ''),
-              onTap: () => abrirUrl(repoSite),
-            ),
-          ),
-          const SizedBox(width: 8),
+          _GithubButton(onTap: () => abrirUrl(repoSite)),
           const Spacer(),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
@@ -428,42 +421,36 @@ class _Footer extends StatelessWidget {
   }
 }
 
-/// Link em forma de pílula, usado no rodapé.
-class _LinkChip extends StatelessWidget {
-  const _LinkChip({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
+/// Botão quadrado apenas com o ícone do GitHub.
+class _GithubButton extends StatelessWidget {
+  const _GithubButton({required this.onTap});
 
-  final IconData icon;
-  final String label;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(999),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 15, color: t.colorScheme.primary),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                label,
-                overflow: TextOverflow.ellipsis,
-                style: t.textTheme.bodySmall?.copyWith(
-                  color: t.colorScheme.primary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
+    return Tooltip(
+      message: repoSite.replaceFirst('https://', ''),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: t.colorScheme.primary.withValues(alpha: .12),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          alignment: Alignment.center,
+          child: Image.asset(
+            'packaging/icons/github-96.png',
+            width: 17,
+            height: 17,
+            color: t.colorScheme.primary,
+            errorBuilder: (_, __, ___) =>
+                Icon(Icons.code, size: 17, color: t.colorScheme.primary),
+          ),
         ),
       ),
     );

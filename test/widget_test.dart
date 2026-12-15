@@ -243,8 +243,10 @@ void main() {
       ); // chip do diálogo + rodapé
       expect(find.text('extract-xiso'), findsWidgets);
       expect(find.text('2.7.1'), findsOneWidget);
-      expect(find.text('github.com/LucianoSkx/xiso-studio'), findsOneWidget);
-      expect(find.byIcon(Icons.code), findsOneWidget);
+      expect(
+        find.byTooltip('github.com/LucianoSkx/xiso-studio'),
+        findsOneWidget,
+      );
       expect(find.byIcon(Icons.copy_all_outlined), findsOneWidget);
 
       await tester.tapAt(const Offset(5, 5));

@@ -303,6 +303,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutLicense => 'Licença';
 
   @override
+  String get aboutLicenseValue => 'MIT · extract-xiso (licença própria)';
+
+  @override
   String get aboutMadeBy => 'MIT · feito por LucianoSkx e colaboradores';
 
   @override
@@ -320,4 +323,13 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get aboutLegal =>
       'MIT © 2026 LucianoSkx. extract-xiso tem licença própria, ver NOTICE-extract-xiso.txt. Projeto independente, sem vínculo com a Microsoft; Xbox é marca da Microsoft Corporation.';
+
+  @override
+  String get filterIsoGroup => 'Imagem Xbox (XISO/ISO)';
+
+  @override
+  String get filterIsoOut => 'Imagem XISO';
+
+  @override
+  String get filterText => 'Texto';
 }

@@ -153,7 +153,7 @@ class _AboutBox extends StatelessWidget {
               ),
               linha(l.aboutSystem, _plataforma()),
               linha(l.aboutRuntime, _runtime()),
-              linha(l.aboutLicense, 'MIT · extract-xiso (own license)'),
+              linha(l.aboutLicense, l.aboutLicenseValue),
               const SizedBox(height: 14),
               Row(
                 children: [

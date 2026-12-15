@@ -604,6 +604,12 @@ abstract class AppLocalizations {
   /// **'Licença'**
   String get aboutLicense;
 
+  /// Valor da linha de licença no Sobre
+  ///
+  /// In pt, this message translates to:
+  /// **'MIT · extract-xiso (licença própria)'**
+  String get aboutLicenseValue;
+
   /// Crédito no rodapé do Sobre
   ///
   /// In pt, this message translates to:
@@ -639,6 +645,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'MIT © 2026 LucianoSkx. extract-xiso tem licença própria, ver NOTICE-extract-xiso.txt. Projeto independente, sem vínculo com a Microsoft; Xbox é marca da Microsoft Corporation.'**
   String get aboutLegal;
+
+  /// No description provided for @filterIsoGroup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem Xbox (XISO/ISO)'**
+  String get filterIsoGroup;
+
+  /// No description provided for @filterIsoOut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem XISO'**
+  String get filterIsoOut;
+
+  /// No description provided for @filterText.
+  ///
+  /// In pt, this message translates to:
+  /// **'Texto'**
+  String get filterText;
 }
 
 class _AppLocalizationsDelegate

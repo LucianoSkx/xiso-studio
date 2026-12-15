@@ -141,6 +141,10 @@
   "@aboutLicense": {
     "description": "Rótulo da licença"
   },
+  "aboutLicenseValue": "MIT · extract-xiso (licença própria)",
+  "@aboutLicenseValue": {
+    "description": "Valor da linha de licença no Sobre"
+  },
   "aboutMadeBy": "MIT · feito por LucianoSkx e colaboradores",
   "@aboutMadeBy": {
     "description": "Crédito no rodapé do Sobre"
@@ -164,5 +168,8 @@
   "aboutLegal": "MIT © 2026 LucianoSkx. extract-xiso tem licença própria, ver NOTICE-extract-xiso.txt. Projeto independente, sem vínculo com a Microsoft; Xbox é marca da Microsoft Corporation.",
   "@aboutLegal": {
     "description": "Texto legal do diálogo de licenças"
-  }
+  },
+  "filterIsoGroup": "Imagem Xbox (XISO/ISO)",
+  "filterIsoOut": "Imagem XISO",
+  "filterText": "Texto"
 }

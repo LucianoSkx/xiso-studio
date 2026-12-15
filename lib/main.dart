@@ -436,6 +436,9 @@ class Sidebar extends StatelessWidget {
   }
 }
 
+/// Tamanho único dos ícones do rodapé da sidebar.
+const double _sideIconSize = 16;
+
 /// Ícone de ação compacto o bastante para caber no rodapé da sidebar.
 class _SideAction extends StatelessWidget {
   const _SideAction({
@@ -453,10 +456,10 @@ class _SideAction extends StatelessWidget {
     return IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
-      icon: Icon(icon, size: 16),
+      icon: Icon(icon, size: _sideIconSize),
       padding: EdgeInsets.zero,
       visualDensity: VisualDensity.compact,
-      constraints: const BoxConstraints.tightFor(width: 24, height: 30),
+      constraints: const BoxConstraints.tightFor(width: 26, height: 30),
       style: IconButton.styleFrom(
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
@@ -475,7 +478,9 @@ class LanguageButton extends StatelessWidget {
     final current = state.locale?.languageCode;
     return PopupMenuButton<Locale?>(
       tooltip: l.menuLanguage,
-      icon: const Icon(Icons.translate, size: 18),
+      icon: const Icon(Icons.translate, size: _sideIconSize),
+      iconSize: _sideIconSize,
+      padding: EdgeInsets.zero,
       position: PopupMenuPosition.over,
       onSelected: state.setLocale,
       itemBuilder: (_) => [

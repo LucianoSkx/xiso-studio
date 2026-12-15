@@ -71,7 +71,7 @@ Every release publishes `XISO-Studio-<version>-x86_64.AppImage` and its
 [Releases](https://github.com/LucianoSkx/xiso-studio/releases/latest):
 
 ```bash
-VERSION=1.0.2   # replace with the release you want
+VERSION=1.0.3   # replace with the release you want
 curl -L -o "XISO-Studio-$VERSION-x86_64.AppImage" \
   "https://github.com/LucianoSkx/xiso-studio/releases/download/v$VERSION/XISO-Studio-$VERSION-x86_64.AppImage"
 chmod +x "XISO-Studio-$VERSION-x86_64.AppImage"
@@ -139,7 +139,7 @@ Options that mirror the CLI:
 ## How it works
 
 ```
-XISO-Studio-1.0.2-x86_64.AppImage  ← one ELF: runtime + squashfs (+ .zsync)
+XISO-Studio-1.0.3-x86_64.AppImage  ← one ELF: runtime + squashfs (+ .zsync)
 └── usr/bin/
     ├── xiso_studio           ← Flutter runner
     ├── data/                 ← assets, fonts, icudtl

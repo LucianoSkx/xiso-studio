@@ -7,6 +7,7 @@ import 'package:flutter/services.dart'
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'about_dialog.dart';
+import 'credits_dialog.dart';
 import 'l10n_ext.dart';
 import 'log_export.dart';
 import 'notify.dart';
@@ -414,6 +415,16 @@ class Sidebar extends StatelessWidget {
                     ? null
                     : () => openInFileManager(state.lastOutputDir!),
                 icon: const Icon(Icons.folder_outlined, size: 18),
+              ),
+              IconButton(
+                tooltip: l.menuCredits,
+                onPressed: () => showXisoCredits(context, state),
+                icon: const Icon(Icons.favorite_border, size: 18),
+              ),
+              IconButton(
+                tooltip: l.menuGitHub,
+                onPressed: () => abrirUrl(repoSite),
+                icon: const Icon(Icons.open_in_browser, size: 18),
               ),
               IconButton(
                 tooltip: l.menuAbout,

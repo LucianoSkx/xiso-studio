@@ -183,7 +183,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get menuAbout => 'Acerca de';
 
   @override
-  String get tooltipClearPath => 'Limpiar';
+  String get menuCredits => 'Créditos';
+
+  @override
+  String get menuGitHub => 'GitHub del proyecto';
+
+  @override
+  String get creditsTitle => 'Créditos';
+
+  @override
+  String get creditsIntro =>
+      'Interfaz gráfica para extraer, listar, crear y optimizar imágenes XISO de Xbox. Construida con Flutter sobre la herramienta embebida extract-xiso, licenciada MIT, sin vinculación oficial con Microsoft Corporation.';
+
+  @override
+  String get creditsThanks => 'Agradecimientos a:';
+
+  @override
+  String get creditExtractXiso => 'extract-xiso - binario CLI embebido que expande imagenes XISO/ISO de las gandolas de la Xbox.';
 
   @override
   String get languageSystem => 'Sistema';

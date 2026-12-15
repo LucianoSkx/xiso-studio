@@ -171,5 +171,41 @@
   },
   "filterIsoGroup": "Imagen Xbox (XISO/ISO)",
   "filterIsoOut": "Imagen XISO",
-  "filterText": "Texto"
+  "filterText": "Texto",
+  "menuCredits": "Créditos",
+  "@menuCredits": {
+    "description": "Rótulo del botón de Créditos en el lateral inferior y en las opciones del menú"
+  },
+  "menuGitHub": "GitHub del proyecto",
+  "@menuGitHub": {
+    "description": "Etiqueta del botón que abre el repositorio del proyecto en GitHub"
+  },
+  "creditsTitle": "Créditos",
+  "@creditsTitle": {
+    "description": "Título del diálogo de Créditos dentro de la aplicación"
+  },
+  "creditsIntro": "Interfaz gráfica para extraer, listar, crear y optimizar imágenes XISO de Xbox. Construida con Flutter sobre la herramienta embebida extract-xiso, licenciada MIT, sin vinculación oficial con Microsoft Corporation.",
+  "@creditsIntro": {
+    "description": "Texto introductorio de la pantalla de Créditos"
+  },
+  "creditsThanks": "Agradecimientos a:",
+  "@creditsThanks": {
+    "description": "Cabecera de la lista de proyectos reconocidos en Créditos"
+  },
+  "creditExtractXiso": "extract-xiso - binario CLI embebido que expande imágenes XISO/ISO de las góndolas de la Xbox.",
+  "@creditExtractXiso": {
+    "description": "Reconocimiento al proyecto extract-xiso"
+  },
+  "creditFlutter": "Flutter (Dart) - framework multiplataforma donde se desarrolló y compiló esta aplicación.",
+  "@creditFlutter": {
+    "description": "Reconocimiento al framework Flutter"
+  },
+  "creditGtk": "GTK / GDK - bibliotecas nativas Linux usadas en la integración de arrastrar y soltar archivos directamente sobre ventanas GTK.",
+  "@creditGtk": {
+    "description": "Reconocimiento a la pila GTK"
+  },
+  "creditXboxNotice": "Xbox y XISO son marcas registradas de Microsoft Corporation. Este es un proyecto independiente sin vínculo ni aprobación de Microsoft.",
+  "@creditXboxNotice": {
+    "description": "Aviso de marca registrada incluido en los Créditos"
+  }
 }

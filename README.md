@@ -41,6 +41,8 @@ nothing installed at runtime.
 - **Batches** — select many images at once; each one can extract into its own
   subfolder.
 - **Editable paths** — paste a path or use the file dialog, whichever is faster.
+- **Drag & drop** — drop images on the window (or a folder on the Create page)
+  and they fill the current page.
 - **Live log + cancel** — stdout/stderr streamed into the UI, `SIGTERM` on demand.
   The console follows the newest line, clears itself when you switch modes, and
   the whole session can be exported with **Save log** (`.txt`).
@@ -63,10 +65,10 @@ Once a release is out:
 
 ```bash
 # troque 1.0.0 pela versão que quiser (o nome do arquivo tem a versão)
-curl -L -o XISO-Studio.AppImage \
+curl -L -o XISO-Studio-1.0.0-x86_64.AppImage \
   https://github.com/LucianoSkx/xiso-studio/releases/download/v1.0.0/XISO-Studio-1.0.0-x86_64.AppImage
-chmod +x XISO-Studio.AppImage
-./XISO-Studio.AppImage
+chmod +x XISO-Studio-1.0.0-x86_64.AppImage
+./XISO-Studio-1.0.0-x86_64.AppImage
 ```
 
 Each release ships `XISO-Studio-<version>-x86_64.AppImage` and its
@@ -160,8 +162,9 @@ XISO-Studio-1.0.0-x86_64.AppImage  ← one ELF: runtime + squashfs (+ .zsync)
 `extract-xiso` v2.7.1 is compiled once with
 `gcc -O2 -D__LINUX__ -static extract-xiso.c` (no shared libraries at all), shipped
 as a Flutter asset and materialized with `chmod +x` into
-`~/.cache/xiso-studio/extract-xiso` on startup. The app then runs it as a child
-process and streams the output into the UI.
+`~/.cache/xiso-studio/extract-xiso-<version>` on startup (the app version is in
+the name, so upgrading the app never reuses an old tool). The app then runs it as
+a child process and streams the output into the UI.
 
 To refresh the bundled tool:
 

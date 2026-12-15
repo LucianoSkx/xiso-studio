@@ -68,10 +68,14 @@ DESK
 cp "$APPDIR/xiso-studio.desktop" \
    "$APPDIR/usr/share/applications/xiso-studio.desktop"
 
+# a versão do metadado AppStream vem do mesmo lugar que o nome do AppImage
+sed -i "s/<release version=\"[^\"]*\"/<release version=\"$VERSION\"/" \
+  "$APPDIR/usr/share/metainfo/xiso-studio.appdata.xml"
+
 cat > "$APPDIR/usr/share/metainfo/xiso-studio.appdata.xml" <<'META'
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>br.oliveira.XisoStudio</id>
+  <id>io.github.LucianoSkx.XisoStudio</id>
   <name>XISO Studio</name>
   <summary>Extrair, listar, criar e otimizar imagens XISO de Xbox</summary>
   <metadata_license>MIT</metadata_license>

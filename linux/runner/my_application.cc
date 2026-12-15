@@ -19,6 +19,35 @@ static void first_frame_cb(MyApplication* self, FlView* view) {
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
 }
 
+// Entrega ao Dart os caminhos soltos na janela (canal "xiso/arrasto").
+static void drag_data_received_cb(GtkWidget* widget,
+                                 GdkDragContext* context,
+                                 gint x,
+                                 gint y,
+                                 GtkSelectionData* data,
+                                 guint info,
+                                 guint time,
+                                 gpointer user_data) {
+  FlMethodChannel* channel = FL_METHOD_CHANNEL(user_data);
+  g_autoptr(FlValue) paths = fl_value_new_list();
+  gchar** uris = gtk_selection_data_get_uris(data);
+  if (uris != nullptr) {
+    for (gchar** u = uris; *u != nullptr; u++) {
+      g_autofree gchar* path = g_filename_from_uri(*u, nullptr, nullptr);
+      if (path != nullptr) {
+        fl_value_append_take(paths, fl_value_new_string(path));
+      }
+    }
+    g_strfreev(uris);
+  }
+  if (fl_value_get_length(paths) > 0) {
+    // sem callback de resposta: o Dart só aplica os caminhos no estado
+    fl_method_channel_invoke_method(channel, "arquivos", paths, nullptr,
+                                    nullptr, nullptr);
+  }
+  // o gtk_drag_finish é chamado pelo tratamento padrão (GTK_DEST_DEFAULT_DROP)
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
@@ -59,6 +88,19 @@ static void my_application_activate(GApplication* application) {
       project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
+
+  // aceita arquivos arrastados para a janela e os passa ao Dart
+  FlMethodChannel* drop_channel = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)), "xiso/arrasto",
+      FL_METHOD_CODEC(fl_standard_method_codec_new()));
+  g_object_set_data_full(G_OBJECT(window), "xiso-drop-channel", drop_channel,
+                         g_object_unref);
+  GtkTargetEntry drop_targets[] = {{(gchar*)"text/uri-list", 0, 0}};
+  gtk_drag_dest_set(GTK_WIDGET(view), GTK_DEST_DEFAULT_ALL, drop_targets, 1,
+                    GDK_ACTION_COPY);
+  g_signal_connect(view, "drag-data-received",
+                   G_CALLBACK(drag_data_received_cb), drop_channel);
+
   GdkRGBA background_color;
   // Background defaults to black, override it here if necessary, e.g. #00000000
   // for transparent.

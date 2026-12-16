@@ -28,7 +28,8 @@
   <a href="#install">Install</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#development">Development</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#troubleshooting">Troubleshooting</a> ·
+  <a href="#credits--license">Credits</a>
 </p>
 
 ---
@@ -54,8 +55,8 @@ nothing installed at runtime.
 - **Open folder** — after a run finishes, one click reveals the files it wrote.
 - **Recent images** — the last eight images you used, one click away in the
   image field (stored in `~/.config/xiso-studio/settings.json`).
-- **Credits and repository** — permanent footer buttons open the in-app credits
-  dialog and the upstream GitHub repository.
+- **About and credits** — one footer button opens the About dialog with build
+  details, credits, licensing and a shortcut to the GitHub repository.
 - **Three languages** — English, Português (BR) and Español, switchable in-app
   and remembered between sessions.
 - **One file to ship** — the embedded `extract-xiso` is cached per app version
@@ -236,11 +237,18 @@ Run `flutter analyze && flutter test` before opening a PR.
 
 ## Credits & license
 
-- App: **MIT** © 2026 [LucianoSkx](https://github.com/LucianoSkx) — see [LICENSE](LICENSE).
-- `extract-xiso`: by *in* &lt;in@fishtank.com&gt; and the
-  [XboxDev](https://github.com/XboxDev/extract-xiso) organization, under its own
-  license — see [NOTICE-extract-xiso.txt](NOTICE-extract-xiso.txt).
-- Built with [Flutter](https://flutter.dev) (Material 3); file dialogs by
-  [`file_selector`](https://pub.dev/packages/file_selector).
-- Independent project, **not affiliated with Microsoft**; Xbox is a trademark of
-  Microsoft Corporation.
+XISO Studio is a front-end. The heavy lifting is done by other people's work, and
+this section exists to say so plainly.
+
+| Component | Author | License |
+| --- | --- | --- |
+| **XISO Studio** | [LucianoSkx](https://github.com/LucianoSkx) | [MIT](LICENSE) |
+| **extract-xiso** | *in* &lt;in@fishtank.com&gt; · [XboxDev](https://github.com/XboxDev/extract-xiso) | Own license — [NOTICE](NOTICE-extract-xiso.txt) |
+| **Flutter / Dart** | Google · [flutter.dev](https://flutter.dev) | BSD-3-Clause |
+| **file_selector** | Flutter team · [pub.dev](https://pub.dev/packages/file_selector) | BSD-3-Clause |
+
+<sub>Copyright © 2026 LucianoSkx and contributors.</sub>
+
+> **Not affiliated with Microsoft.** Xbox and XISO are trademarks of Microsoft
+> Corporation. This is an independent project with no endorsement from or
+> connection to Microsoft.

@@ -15,20 +15,30 @@ void main() {
     });
 
     test('reconhece as linhas de progresso por arquivo', () {
-      expect(isFileProgressLine('extracting /out/data.bin (65536 bytes) [100%]'), isTrue);
+      expect(
+        isFileProgressLine('extracting /out/data.bin (65536 bytes) [100%]'),
+        isTrue,
+      );
       expect(isFileProgressLine('adding /data.bin (65536 bytes) [OK]'), isTrue);
-      expect(isFileProgressLine('extracting /out/vazio (0 bytes) [100%]'), isTrue);
+      expect(
+        isFileProgressLine('extracting /out/vazio (0 bytes) [100%]'),
+        isTrue,
+      );
       // cabeçalhos e listagem não contam como progresso
       expect(isFileProgressLine('extracting test.iso:'), isFalse);
       expect(isFileProgressLine('/data.bin (65536 bytes)'), isFalse);
-      expect(isFileProgressLine('2 files in test.iso total 65541 bytes'), isFalse);
+      expect(
+        isFileProgressLine('2 files in test.iso total 65541 bytes'),
+        isFalse,
+      );
       expect(isFileProgressLine(''), isFalse);
     });
 
     test('conta só arquivos concluídos, nunca porcentagens parciais (saída com \\r)', () {
       // a ferramenta imprime uma linha por trecho de buffer do mesmo arquivo:
       // contar todas passaria do total (573 de 324 numa execução real).
-      const chunk = 'extracting /o/a (1048576 bytes) [10%]\r'
+      const chunk =
+          'extracting /o/a (1048576 bytes) [10%]\r'
           'extracting /o/a (1048576 bytes) [40%]\r'
           'extracting /o/a (1048576 bytes) [100%]\r'
           'extracting /o/b (2048 bytes) [100%]\r'

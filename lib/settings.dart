@@ -22,7 +22,8 @@ class Settings {
   }
 
   static Settings load() {
-    final base = Platform.environment['XDG_CONFIG_HOME'] ??
+    final base =
+        Platform.environment['XDG_CONFIG_HOME'] ??
         '${Platform.environment['HOME']}/.config';
     final s = Settings._(File('$base/xiso-studio/settings.json'));
     s._read();

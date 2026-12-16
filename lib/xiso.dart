@@ -143,10 +143,10 @@ int limiteUtf8(List<int> dados) {
   final precisa = lead >= 0xF0
       ? 4
       : lead >= 0xE0
-          ? 3
-          : lead >= 0xC0
-              ? 2
-              : 1;
+      ? 3
+      : lead >= 0xC0
+      ? 2
+      : 1;
   return dados.length - (i - 1) < precisa ? i - 1 : dados.length;
 }
 
@@ -187,7 +187,10 @@ final _summaryCountRe = RegExp(r'(\d+)\s+files?\s+in\s', caseSensitive: false);
 /// `extracting /out/data.bin (65536 bytes) [100%]`
 /// `adding /data.bin (65536 bytes) [OK]`
 final _fileProgressRe = RegExp(r'\((?:0|\d+) bytes\) \[', caseSensitive: false);
-final _fileDoneRe = RegExp(r'\((?:0|\d+) bytes\) \[(?:100%|OK)\]', caseSensitive: false);
+final _fileDoneRe = RegExp(
+  r'\((?:0|\d+) bytes\) \[(?:100%|OK)\]',
+  caseSensitive: false,
+);
 
 int? parseEntryCount(String text) {
   final m = _summaryCountRe.firstMatch(text);
@@ -226,10 +229,12 @@ Future<int?> countXisoEntries(String exe, String iso) async {
 Future<int> countFilesInDir(String dir, {bool skipSystemUpdate = false}) async {
   var count = 0;
   try {
-    await for (final entity
-        in Directory(dir).list(recursive: true, followLinks: false)) {
+    await for (final entity in Directory(
+      dir,
+    ).list(recursive: true, followLinks: false)) {
       if (entity is! File) continue;
-      if (skipSystemUpdate && entity.path.split('/').contains(r'$SystemUpdate')) {
+      if (skipSystemUpdate &&
+          entity.path.split('/').contains(r'$SystemUpdate')) {
         continue;
       }
       count++;

@@ -27,10 +27,12 @@ String buildLogExport(
 /// Nome sugerido no diálogo: `xiso-studio-log-20260117-1432.txt`.
 String logFileName({DateTime? now}) {
   final t = now ?? DateTime.now();
-  final d = '${t.year.toString().padLeft(4, '0')}'
+  final d =
+      '${t.year.toString().padLeft(4, '0')}'
       '${t.month.toString().padLeft(2, '0')}'
       '${t.day.toString().padLeft(2, '0')}';
-  final h = '${t.hour.toString().padLeft(2, '0')}'
+  final h =
+      '${t.hour.toString().padLeft(2, '0')}'
       '${t.minute.toString().padLeft(2, '0')}';
   return 'xiso-studio-log-$d-$h.txt';
 }

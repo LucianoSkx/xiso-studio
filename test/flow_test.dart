@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xiso_studio/main.dart';
 import 'package:xiso_studio/settings.dart';
@@ -12,8 +12,9 @@ import 'package:xiso_studio/xiso.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('extrair um xiso pela interface funciona de ponta a ponta',
-      (tester) async {
+  testWidgets('extrair um xiso pela interface funciona de ponta a ponta', (
+    tester,
+  ) async {
     await tester.runAsync(() async {
       final tmp = Directory.systemTemp.createTempSync('xiso_e2e_');
       try {
@@ -46,7 +47,8 @@ void main() {
         for (var i = 0; i < 400 && !done; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 120));
           await tester.pump();
-          done = File('$out/default.xbe').existsSync() &&
+          done =
+              File('$out/default.xbe').existsSync() &&
               File('$out/data.bin').existsSync();
         }
 
@@ -62,8 +64,9 @@ void main() {
     });
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  testWidgets('criar um xiso pela interface grava a imagem no disco',
-      (tester) async {
+  testWidgets('criar um xiso pela interface grava a imagem no disco', (
+    tester,
+  ) async {
     await tester.runAsync(() async {
       final tmp = Directory.systemTemp.createTempSync('xiso_create_');
       try {
@@ -104,10 +107,14 @@ void main() {
           done = File(outIso).existsSync() && File(outIso).lengthSync() > 0;
         }
 
-        expect(done, isTrue,
-            reason: 'imagem não foi criada em tempo hábil\n'
-                'outcome=${state.outcome} exit=${state.exitCode}\n'
-                'log:\n${state.log.join('\n')}');
+        expect(
+          done,
+          isTrue,
+          reason:
+              'imagem não foi criada em tempo hábil\n'
+              'outcome=${state.outcome} exit=${state.exitCode}\n'
+              'log:\n${state.log.join('\n')}',
+        );
         expect(state.outcome, RunOutcome.ok);
         expect(state.progressTotal, 2);
 

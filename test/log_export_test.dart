@@ -14,7 +14,11 @@ void main() {
 
     test('escreve todas as linhas, na ordem, uma por linha', () {
       final txt = buildLogExport(
-        ['\$ extract-xiso -l jogo.iso', 'extracting jogo.iso:', '2 files in jogo.iso'],
+        [
+          '\$ extract-xiso -l jogo.iso',
+          'extracting jogo.iso:',
+          '2 files in jogo.iso',
+        ],
         version: '1.4.0',
         now: quando,
       );
@@ -35,8 +39,10 @@ void main() {
 
     test('nome sugerido do arquivo é estável e ordenável', () {
       expect(logFileName(now: quando), 'xiso-studio-log-20260117-1432.txt');
-      expect(logFileName(now: DateTime(2026, 12, 5, 9, 7)),
-          'xiso-studio-log-20261205-0907.txt');
+      expect(
+        logFileName(now: DateTime(2026, 12, 5, 9, 7)),
+        'xiso-studio-log-20261205-0907.txt',
+      );
     });
   });
 }

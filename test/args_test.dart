@@ -12,7 +12,11 @@ void main() {
 
     test('extrair com destino e -s', () {
       expect(
-        buildExtractArgs(iso: 'jogo.iso', outDir: '/tmp/out', skipSystemUpdate: true),
+        buildExtractArgs(
+          iso: 'jogo.iso',
+          outDir: '/tmp/out',
+          skipSystemUpdate: true,
+        ),
         ['-x', '-s', '-d', '/tmp/out', 'jogo.iso'],
       );
     });
@@ -38,10 +42,11 @@ void main() {
     });
 
     test('criar sem opções', () {
-      expect(
-        buildCreateArgs(sourceDir: 'src', outIso: 'out.iso'),
-        ['-c', 'src', 'out.iso'],
-      );
+      expect(buildCreateArgs(sourceDir: 'src', outIso: 'out.iso'), [
+        '-c',
+        'src',
+        'out.iso',
+      ]);
     });
 
     test('opções vêm antes de -c (senão -s vira o diretório de origem)', () {

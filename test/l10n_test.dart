@@ -38,9 +38,12 @@ void main() {
   test('os placeholders batem entre os idiomas', () {
     final placeholderRe = RegExp(r'\{(\w+)\}');
     Map<String, Set<String>> holders(String locale) => {
-          for (final e in _read(locale).entries)
-            e.key: placeholderRe.allMatches(e.value).map((m) => m.group(1)!).toSet(),
-        };
+      for (final e in _read(locale).entries)
+        e.key: placeholderRe
+            .allMatches(e.value)
+            .map((m) => m.group(1)!)
+            .toSet(),
+    };
 
     final pt = holders('pt');
     for (final locale in ['en', 'es']) {

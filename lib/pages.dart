@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'args.dart';
 import 'l10n_ext.dart';
@@ -15,15 +15,11 @@ bool _pareceIso(String caminho) {
   return c.endsWith('.iso') || c.endsWith('.xiso');
 }
 
-XTypeGroup _isoGroup(AppLocalizations l) => XTypeGroup(
-  label: l.filterIsoGroup,
-  extensions: const ['iso', 'xiso'],
-);
+XTypeGroup _isoGroup(AppLocalizations l) =>
+    XTypeGroup(label: l.filterIsoGroup, extensions: const ['iso', 'xiso']);
 
-XTypeGroup _isoOutGroup(AppLocalizations l) => XTypeGroup(
-  label: l.filterIsoOut,
-  extensions: const ['iso'],
-);
+XTypeGroup _isoOutGroup(AppLocalizations l) =>
+    XTypeGroup(label: l.filterIsoOut, extensions: const ['iso']);
 
 Future<String?> pickIsoFile(AppLocalizations l) async {
   final f = await openFile(acceptedTypeGroups: [_isoGroup(l)]);
@@ -126,12 +122,18 @@ class PageFrame extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(title,
-              style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            title,
+            style: t.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 4),
           Text(
             subtitle,
-            style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.onSurfaceVariant),
+            style: t.textTheme.bodySmall?.copyWith(
+              color: t.colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 20),
           for (final f in fields) ...[f, const SizedBox(height: 16)],
@@ -218,9 +220,11 @@ class _ExtractPageState extends State<ExtractPage> {
           totalFiles: total,
           clearLog: i == 0,
         );
-        state.setOutputDir(state.outcome == RunOutcome.ok
-            ? (target ?? Directory.current.path)
-            : null);
+        state.setOutputDir(
+          state.outcome == RunOutcome.ok
+              ? (target ?? Directory.current.path)
+              : null,
+        );
         if (state.outcome != RunOutcome.ok) {
           ok = false;
           break;
@@ -254,8 +258,8 @@ class _ExtractPageState extends State<ExtractPage> {
                 value: _files.isEmpty
                     ? null
                     : multiple
-                        ? l.imagesSelected(_files.length)
-                        : _files.first,
+                    ? l.imagesSelected(_files.length)
+                    : _files.first,
                 placeholder: l.placeholderNoImage,
                 icon: Icons.album_outlined,
                 pickLabel: l.actionChoose,
@@ -276,9 +280,9 @@ class _ExtractPageState extends State<ExtractPage> {
                     child: Text(
                       '• ${f.split('/').last}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontFamily: 'monospace',
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
+                        fontFamily: 'monospace',
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
               ],
@@ -293,8 +297,9 @@ class _ExtractPageState extends State<ExtractPage> {
                 placeholder: l.placeholderSameAsImage,
                 icon: Icons.drive_folder_upload_outlined,
                 pickLabel: l.actionChoose,
-                onChanged: (v) =>
-                    setState(() => _outDir = v.trim().isEmpty ? null : v.trim()),
+                onChanged: (v) => setState(
+                  () => _outDir = v.trim().isEmpty ? null : v.trim(),
+                ),
                 onPick: () async {
                   final d = await pickDirectory();
                   if (d != null) setState(() => _outDir = d);
@@ -363,8 +368,10 @@ class _ListPageState extends State<ListPage> {
     final state = widget.state;
     setState(() => _entries = null);
     state.rememberImage(_iso!);
-    await state.run(buildListArgs(_iso!),
-        label: context.l10n.listLabel(baseName(_iso!)));
+    await state.run(
+      buildListArgs(_iso!),
+      label: context.l10n.listLabel(baseName(_iso!)),
+    );
     final count = parseEntryCount(state.log.join('\n'));
     if (mounted) setState(() => _entries = count ?? 0);
   }
@@ -409,10 +416,16 @@ class _ListPageState extends State<ListPage> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.format_list_bulleted,
-                      size: 18, color: t.colorScheme.onSurfaceVariant),
+                  Icon(
+                    Icons.format_list_bulleted,
+                    size: 18,
+                    color: t.colorScheme.onSurfaceVariant,
+                  ),
                   const SizedBox(width: 10),
-                  Text(l.entriesFound(_entries!), style: t.textTheme.bodyMedium),
+                  Text(
+                    l.entriesFound(_entries!),
+                    style: t.textTheme.bodyMedium,
+                  ),
                 ],
               ),
             ),
@@ -507,8 +520,9 @@ class _CreatePageState extends State<CreatePage> {
                 placeholder: l.placeholderSourceFolder,
                 icon: Icons.folder_open,
                 pickLabel: l.actionChoose,
-                onChanged: (v) =>
-                    setState(() => _source = v.trim().isEmpty ? null : v.trim()),
+                onChanged: (v) => setState(
+                  () => _source = v.trim().isEmpty ? null : v.trim(),
+                ),
                 onPick: () async {
                   final d = await pickDirectory();
                   if (d != null) {
@@ -534,8 +548,9 @@ class _CreatePageState extends State<CreatePage> {
                 onChanged: (v) =>
                     setState(() => _out = v.trim().isEmpty ? null : v.trim()),
                 onPick: () async {
-                  final suggested =
-                      _source == null ? 'game.iso' : '${baseName(_source!)}.iso';
+                  final suggested = _source == null
+                      ? 'game.iso'
+                      : '${baseName(_source!)}.iso';
                   final p = await pickSaveIso(l, suggested);
                   if (p != null) setState(() => _out = p);
                 },
@@ -658,8 +673,8 @@ class _RewritePageState extends State<RewritePage> {
                 value: _files.isEmpty
                     ? null
                     : _files.length == 1
-                        ? _files.first
-                        : l.imagesSelected(_files.length),
+                    ? _files.first
+                    : l.imagesSelected(_files.length),
                 placeholder: l.placeholderNoImageSelected,
                 icon: Icons.album_outlined,
                 pickLabel: l.actionChoose,
@@ -694,8 +709,9 @@ class _RewritePageState extends State<RewritePage> {
                 placeholder: l.placeholderSameAsImage,
                 icon: Icons.drive_folder_upload_outlined,
                 pickLabel: l.actionChoose,
-                onChanged: (v) =>
-                    setState(() => _outDir = v.trim().isEmpty ? null : v.trim()),
+                onChanged: (v) => setState(
+                  () => _outDir = v.trim().isEmpty ? null : v.trim(),
+                ),
                 onPick: () async {
                   final d = await pickDirectory();
                   if (d != null) setState(() => _outDir = d);
